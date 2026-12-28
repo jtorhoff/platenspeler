@@ -15,7 +15,6 @@ The italics are derived from the upright letters. After changing the upright sou
 ![Sample Image](documentation/platenspeler03.jpg)
 ![Sample Image](documentation/platenspeler04.jpg)
 ![Sample Image](documentation/platenspeler05.jpg)
-![Sample Image](documentation/platenspeler06.jpg)
 
 ## Credits
 

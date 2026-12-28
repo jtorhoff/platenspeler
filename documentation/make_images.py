@@ -95,31 +95,6 @@ def split_contours(path):
     return contours
 
 
-def title():
-    """The family name next to a record."""
-    surface, canvas = new_canvas(PINK)
-    x, y = 1500, HEIGHT
-
-    def disc(radius, color):
-        canvas.drawCircle(x, y, radius, skia.Paint(AntiAlias=True, Color=rgb(color)))
-
-    disc(640, GREEN)
-    for i in range(23):
-        groove = skia.Paint(
-            AntiAlias=True,
-            Color=rgb(PINK),
-            Style=skia.Paint.kStroke_Style,
-            StrokeWidth=5.5 if i % 5 == 2 else 1.4,
-        )
-        canvas.drawCircle(x, y, 626 - 17 * i, groove)
-    disc(215, PINK)
-    disc(34, GREEN)
-
-    font = Font("Bold")
-    fill(canvas, font.path("Platenspeler", MARGIN - 18, 262, 262), GREEN)
-    return surface
-
-
 def weights():
     """One word in every weight, with the weight names on the right."""
     surface, canvas = new_canvas(GREEN)
@@ -259,7 +234,7 @@ def main():
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else DOCS
     output.mkdir(parents=True, exist_ok=True)
     srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
-    for number, draw in enumerate((title, weights, dots, alphabet, cyrillic, text), 1):
+    for number, draw in enumerate((weights, dots, alphabet, cyrillic, text), 1):
         pixels = draw().makeImageSnapshot().toarray(
             colorType=skia.kRGBA_8888_ColorType
         )
