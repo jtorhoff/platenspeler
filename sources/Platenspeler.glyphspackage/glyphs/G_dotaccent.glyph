@@ -24,7 +24,7 @@ shapes = (
 ref = G;
 },
 {
-pos = (276,140);
+pos = (276,134);
 ref = dotaccentcomb;
 }
 );

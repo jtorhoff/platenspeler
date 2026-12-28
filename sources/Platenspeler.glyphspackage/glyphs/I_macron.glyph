@@ -11,7 +11,7 @@ shapes = (
 ref = I;
 },
 {
-pos = (-55,140);
+pos = (-55,138);
 ref = macroncomb;
 }
 );

@@ -10,7 +10,7 @@ shapes = (
 ref = N;
 },
 {
-pos = (221,140);
+pos = (221,130);
 ref = gravecomb;
 }
 );
@@ -23,7 +23,7 @@ shapes = (
 ref = N;
 },
 {
-pos = (191,140);
+pos = (191,130);
 ref = gravecomb;
 }
 );

@@ -11,7 +11,7 @@ shapes = (
 ref = Uhorn;
 },
 {
-pos = (143,140);
+pos = (143,128);
 ref = tildecomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = Uhorn;
 },
 {
-pos = (188,140);
+pos = (188,133);
 ref = tildecomb;
 }
 );

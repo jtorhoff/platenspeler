@@ -11,7 +11,7 @@ shapes = (
 ref = Upsilon;
 },
 {
-pos = (131,140);
+pos = (131,128);
 ref = brevecomb;
 }
 );

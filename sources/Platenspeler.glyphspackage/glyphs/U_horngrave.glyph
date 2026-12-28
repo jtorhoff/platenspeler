@@ -11,7 +11,7 @@ shapes = (
 ref = Uhorn;
 },
 {
-pos = (181,140);
+pos = (181,130);
 ref = gravecomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = Uhorn;
 },
 {
-pos = (225,140);
+pos = (225,130);
 ref = gravecomb;
 }
 );

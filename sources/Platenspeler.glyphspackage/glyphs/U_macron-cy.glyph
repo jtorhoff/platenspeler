@@ -11,7 +11,7 @@ shapes = (
 ref = "U-cy";
 },
 {
-pos = (156,140);
+pos = (156,138);
 ref = macroncomb;
 }
 );

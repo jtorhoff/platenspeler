@@ -10,7 +10,7 @@ shapes = (
 ref = I;
 },
 {
-pos = (-40,140);
+pos = (-40,128);
 ref = tildecomb.narrow;
 }
 );

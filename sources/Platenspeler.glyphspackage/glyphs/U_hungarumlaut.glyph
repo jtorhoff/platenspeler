@@ -11,7 +11,7 @@ shapes = (
 ref = U;
 },
 {
-pos = (176,140);
+pos = (176,130);
 ref = hungarumlautcomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = U;
 },
 {
-pos = (170,140);
+pos = (170,130);
 ref = hungarumlautcomb;
 }
 );

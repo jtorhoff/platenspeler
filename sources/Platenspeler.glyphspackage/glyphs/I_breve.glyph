@@ -10,7 +10,7 @@ shapes = (
 ref = I;
 },
 {
-pos = (-28,140);
+pos = (-28,134);
 ref = brevecomb.narrow;
 }
 );
@@ -23,7 +23,7 @@ shapes = (
 ref = I;
 },
 {
-pos = (-16,140);
+pos = (-16,136);
 ref = brevecomb.narrow;
 }
 );

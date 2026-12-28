@@ -11,7 +11,7 @@ shapes = (
 ref = E;
 },
 {
-pos = (118,140);
+pos = (118,128);
 ref = brevecomb;
 }
 );

@@ -11,7 +11,7 @@ pos = (18,0);
 ref = I;
 },
 {
-pos = (-30,140);
+pos = (-30,134);
 ref = dieresiscomb.narrow;
 }
 );

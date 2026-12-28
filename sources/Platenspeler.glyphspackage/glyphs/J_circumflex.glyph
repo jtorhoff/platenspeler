@@ -10,7 +10,7 @@ shapes = (
 ref = J;
 },
 {
-pos = (205,140);
+pos = (205,130);
 ref = circumflexcomb.narrow;
 }
 );
@@ -23,7 +23,7 @@ shapes = (
 ref = J;
 },
 {
-pos = (245,140);
+pos = (245,130);
 ref = circumflexcomb.narrow;
 }
 );

@@ -11,7 +11,7 @@ shapes = (
 ref = S;
 },
 {
-pos = (158,140);
+pos = (158,132);
 ref = caroncomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = S;
 },
 {
-pos = (207,140);
+pos = (207,138);
 ref = caroncomb;
 }
 );

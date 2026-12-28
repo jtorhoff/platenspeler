@@ -24,7 +24,7 @@ shapes = (
 ref = aring;
 },
 {
-pos = (184,206);
+pos = (184,196);
 ref = acutecomb;
 }
 );

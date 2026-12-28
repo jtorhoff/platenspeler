@@ -11,7 +11,7 @@ shapes = (
 ref = Aring;
 },
 {
-pos = (268,331);
+pos = (268,321);
 ref = acutecomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = Aring;
 },
 {
-pos = (226,308);
+pos = (226,298);
 ref = acutecomb;
 }
 );

@@ -22,6 +22,11 @@ Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by 
 
 ## Changelog
 
+**Version 1.103**
+
+- Accents sit a little higher, mainly on small letters
+- Fixed the combining breve below and macron below
+
 **Version 1.102**
 
 - Hyphens, dashes and math signs sit a little lower

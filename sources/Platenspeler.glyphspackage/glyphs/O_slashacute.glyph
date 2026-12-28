@@ -10,7 +10,7 @@ shapes = (
 ref = Oslash;
 },
 {
-pos = (314,140);
+pos = (314,130);
 ref = acutecomb;
 }
 );
@@ -23,7 +23,7 @@ shapes = (
 ref = Oslash;
 },
 {
-pos = (298,140);
+pos = (298,130);
 ref = acutecomb;
 }
 );

@@ -11,7 +11,7 @@ shapes = (
 ref = "Zhe-cy";
 },
 {
-pos = (315,140);
+pos = (315,128);
 ref = brevecomb;
 }
 );

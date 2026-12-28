@@ -11,7 +11,7 @@ shapes = (
 ref = O;
 },
 {
-pos = (188,140);
+pos = (188,128);
 ref = tildecomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = O;
 },
 {
-pos = (265,140);
+pos = (265,133);
 ref = tildecomb;
 }
 );

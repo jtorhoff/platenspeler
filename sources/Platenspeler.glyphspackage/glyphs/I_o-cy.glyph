@@ -11,7 +11,7 @@ shapes = (
 ref = "Ie-cy";
 },
 {
-pos = (120,140);
+pos = (120,136);
 ref = dieresiscomb;
 }
 );

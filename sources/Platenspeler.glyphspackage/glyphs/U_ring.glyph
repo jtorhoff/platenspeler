@@ -12,7 +12,7 @@ ref = U;
 },
 {
 alignment = -1;
-pos = (218,134);
+pos = (218,124);
 ref = ringcomb;
 }
 );
