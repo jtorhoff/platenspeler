@@ -22,6 +22,10 @@ Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by 
 
 ## Changelog
 
+**Version 1.105**
+
+- Redrawn W with two crossing V shapes and a lower middle stroke
+
 **Version 1.104**
 
 - Redrawn 7 with a straighter stem and a small tick on the bar

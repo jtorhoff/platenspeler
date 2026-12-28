@@ -41,11 +41,14 @@ HEADLINES = [
     ("en", 700, "xl", "Side A starts quietly"),
     ("en", 300, "l", "First pressing, fifty copies, all gone by Friday afternoon"),
     ("en", 700, "l italic", "Quiet please, the needle is down"),
+    ("en", 500, "l", "When the last song fades, the groove goes on"),
     ("nl", 500, "l", "Jij & ik op 45 toeren"),
+    ("de", 700, "m", "Welche Seite spielen wir zuerst?"),
     ("ru", 500, "m", "Тише, пластинка крутится"),
     ("el", 100, "m", "Ο δίσκος γυρίζει ακόμα"),
     ("vi", 700, "m", "Thả kim xuống và lắng nghe"),
     ("en", 400, "m italic", "Lift the arm, flip it over, begin again"),
+    ("nl", 300, "m", "Wie draait de volgende plaat?"),
 ]
 
 LANGUAGES = [
@@ -70,13 +73,21 @@ LANGUAGES = [
     ("el", "Ελληνικά", "Κάθε πλευρά ενός δίσκου έχει ένα μόνο μακρύ αυλάκι. Η βελόνα το ακολουθεί από την άκρη ως την ετικέτα, και τα τοιχώματά του την κινούν ακριβώς όσο χρειάζεται για να γεννηθεί η μουσική."),
 ]
 
+# Sentences that start with a capital W
+WARM = (
+    "Warm sound starts with a clean record. Wipe it with a soft brush, wait until "
+    "the platter runs at full speed, and lower the arm slowly. Why hurry? What you "
+    "hear first is only the crackle of the lead-in. When the music comes, it fills "
+    "the room. We usually play both sides."
+)
+
 # (size, line height, weight, column width class, paragraphs)
 SIZES = [
     (40, 1.2, 400, "wide", [TEXT[0][0]]),
-    (28, 1.3, 400, "wide", [TEXT[0][1]]),
+    (28, 1.3, 400, "wide", [TEXT[0][1], WARM]),
     (20, 1.45, 400, "two", [TEXT[0][2], TEXT[1][0]]),
-    (20, 1.45, 400, "two italic", [TEXT[1][1]]),
-    (16, 1.5, 400, "two", TEXT[0]),
+    (20, 1.45, 400, "two italic", [TEXT[1][1], WARM]),
+    (16, 1.5, 400, "two", [*TEXT[0], WARM]),
     (14, 1.5, 400, "three", TEXT[0] + TEXT[1][:2]),
     (12, 1.5, 400, "three", TEXT[0] + TEXT[1][:2]),
 ]
