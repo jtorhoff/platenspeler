@@ -47,7 +47,10 @@ header {
   color: var(--green);
   background: var(--pink);
 }
-header svg { position: absolute; width: 62vw; right: -20vw; bottom: -31vw; }
+.intro { position: relative; flex: 1; display: flex; align-items: flex-end; padding-bottom: clamp(56px, 8vw, 120px); }
+/* Half a record on the bottom edge, never taller than the space below the title. */
+.intro svg { position: absolute; right: calc(-1 * var(--edge)); bottom: 0; height: min(200%, 50vw); aspect-ratio: 1; transform: translate(35%, 50%); }
+header.band { padding-bottom: 0; }
 header h1 { position: relative; font-size: clamp(40px, 13.4vw, 250px); line-height: 1; font-weight: 700; margin-left: -.05em; }
 header p { position: relative; max-width: min(25em, 44vw); font-size: clamp(17px, 1.5vw, 22px); line-height: 1.4; }
 
@@ -118,8 +121,9 @@ footer a:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
   .weights li + li { margin-top: 22px; }
   .weights .word { font-size: 11.5vw; line-height: 1.12; white-space: nowrap; }
   .weights .name { grid-row: 1; text-align: left; }
-  header.band { min-height: 0; justify-content: flex-start; gap: 28px; padding-bottom: 78vw; }
-  header svg { width: 130vw; right: -45vw; bottom: -65vw; }
+  header.band { min-height: 0; gap: 28px; }
+  .intro { padding-bottom: 64vw; }
+  .intro svg { height: 112vw; transform: translate(30%, 50%); }
   header p { max-width: 25em; }
   .size { grid-template-columns: minmax(0, 1fr); }
   .overview { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -135,14 +139,16 @@ footer a:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
 </head>
 <body>
 <header class="band">
-  <svg viewBox="-800 -800 1600 1600" aria-hidden="true">
-    <circle r="800" fill="#0f3b2e"/>
-    <g fill="none" stroke="#f7b5d0"><circle r="784" stroke-width="1.4"/><circle r="762" stroke-width="1.4"/><circle r="740" stroke-width="5.5"/><circle r="718" stroke-width="1.4"/><circle r="696" stroke-width="1.4"/><circle r="674" stroke-width="1.4"/><circle r="652" stroke-width="1.4"/><circle r="630" stroke-width="5.5"/><circle r="608" stroke-width="1.4"/><circle r="586" stroke-width="1.4"/><circle r="564" stroke-width="1.4"/><circle r="542" stroke-width="1.4"/><circle r="520" stroke-width="5.5"/><circle r="498" stroke-width="1.4"/><circle r="476" stroke-width="1.4"/><circle r="454" stroke-width="1.4"/><circle r="432" stroke-width="1.4"/><circle r="410" stroke-width="5.5"/><circle r="388" stroke-width="1.4"/><circle r="366" stroke-width="1.4"/><circle r="344" stroke-width="1.4"/><circle r="322" stroke-width="1.4"/><circle r="300" stroke-width="5.5"/></g>
-    <circle r="245" fill="#f7b5d0"/>
-    <circle r="34" fill="#0f3b2e"/>
-  </svg>
   <h1>Platenspeler</h1>
-  <p>A grotesque with round dots and open spacing, named after the Dutch word for “record player”. Five weights with italics, and 1,284 glyphs for Latin, Cyrillic and Greek.</p>
+  <div class="intro">
+    <p>A grotesque with round dots and open spacing, named after the Dutch word for “record player”. Five weights with italics, and 1,284 glyphs for Latin, Cyrillic and Greek.</p>
+    <svg viewBox="-800 -800 1600 1600" aria-hidden="true">
+      <circle r="800" fill="#0f3b2e"/>
+      <g fill="none" stroke="#f7b5d0"><circle r="784" stroke-width="1.4"/><circle r="762" stroke-width="1.4"/><circle r="740" stroke-width="5.5"/><circle r="718" stroke-width="1.4"/><circle r="696" stroke-width="1.4"/><circle r="674" stroke-width="1.4"/><circle r="652" stroke-width="1.4"/><circle r="630" stroke-width="5.5"/><circle r="608" stroke-width="1.4"/><circle r="586" stroke-width="1.4"/><circle r="564" stroke-width="1.4"/><circle r="542" stroke-width="1.4"/><circle r="520" stroke-width="5.5"/><circle r="498" stroke-width="1.4"/><circle r="476" stroke-width="1.4"/><circle r="454" stroke-width="1.4"/><circle r="432" stroke-width="1.4"/><circle r="410" stroke-width="5.5"/><circle r="388" stroke-width="1.4"/><circle r="366" stroke-width="1.4"/><circle r="344" stroke-width="1.4"/><circle r="322" stroke-width="1.4"/><circle r="300" stroke-width="5.5"/></g>
+      <circle r="245" fill="#f7b5d0"/>
+      <circle r="34" fill="#0f3b2e"/>
+    </svg>
+  </div>
 </header>
 <main>
   <section class="band weights">
