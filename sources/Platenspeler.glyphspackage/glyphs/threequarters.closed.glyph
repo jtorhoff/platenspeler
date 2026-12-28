@@ -1,0 +1,42 @@
+{
+color = 10;
+glyphname = threequarters.closed;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+pos = (8,0);
+ref = three.numr;
+},
+{
+pos = (341,0);
+ref = fraction;
+},
+{
+pos = (452,0);
+ref = four.dnom.closed;
+}
+);
+width = 787;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+pos = (8,0);
+ref = three.numr;
+},
+{
+pos = (351,0);
+ref = fraction;
+},
+{
+pos = (472,0);
+ref = four.dnom.closed;
+}
+);
+width = 798;
+}
+);
+}

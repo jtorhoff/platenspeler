@@ -67,6 +67,7 @@ feature ordn;
 feature pnum;
 feature tnum;
 feature case;
+feature ss01;
 ";
 tag = aalt;
 },
@@ -352,6 +353,24 @@ sub t f by t_f;
 sub t t by t_t;
 ";
 tag = liga;
+},
+{
+code = "sub four by four.closed;
+sub four.tf by four.tf.closed;
+sub four.dnom by four.dnom.closed;
+sub fourinferior by fourinferior.closed;
+sub four.numr by four.numr.closed;
+sub foursuperior by foursuperior.closed;
+sub onequarter by onequarter.closed;
+sub threequarters by threequarters.closed;
+";
+labels = (
+{
+language = dflt;
+value = "Closed 4";
+}
+);
+tag = ss01;
 }
 );
 fontMaster = (
@@ -7046,6 +7065,14 @@ exclamdown.case = 47;
 bullet.case = 47;
 "@MMK_R_KO_straightsingle" = 31;
 "@MMK_R_KO_straightdbl" = 31;
+four.closed = 47;
+four.tf.closed = 47;
+four.dnom.closed = 47;
+fourinferior.closed = 47;
+four.numr.closed = 47;
+foursuperior.closed = 47;
+onequarter.closed = 47;
+threequarters.closed = 47;
 };
 "@MMK_L_KO_greater" = {
 "@MMK_R_KO_A" = -46;
@@ -9878,6 +9905,14 @@ exclamdown.case = 32;
 bullet.case = 32;
 "@MMK_R_KO_straightsingle" = -17;
 "@MMK_R_KO_straightdbl" = -17;
+four.closed = 32;
+four.tf.closed = 32;
+four.dnom.closed = 32;
+fourinferior.closed = 32;
+four.numr.closed = 32;
+foursuperior.closed = 32;
+onequarter.closed = 32;
+threequarters.closed = 32;
 };
 "@MMK_L_KO_u" = {
 "@MMK_R_KO_A" = -4;
@@ -11689,6 +11724,8 @@ threeeighths = -36;
 threequarters = -36;
 zero.numr = -46;
 exclamdown.case = -15;
+four.numr.closed = -82;
+threequarters.closed = -36;
 };
 endash = {
 Lslash = -18;
@@ -11712,6 +11749,8 @@ three.numr = -36;
 threeeighths = -36;
 threequarters = -36;
 zero.numr = -46;
+four.numr.closed = -82;
+threequarters.closed = -36;
 };
 eogonek = {
 p = 2;
@@ -11752,6 +11791,7 @@ two.numr = -18;
 w = -13;
 x = -23;
 yen = -28;
+onequarter.closed = -21;
 };
 etilde = {
 T = -59;
@@ -11965,6 +12005,7 @@ five.numr = 27;
 four.numr = 31;
 fraction = -3;
 three.numr = 21;
+four.numr.closed = 31;
 };
 fiveeighths = {
 degree = -57;
@@ -12188,6 +12229,7 @@ greater = -14;
 lessequal = -21;
 lslash = -15;
 onequarter = -10;
+onequarter.closed = -10;
 };
 guilsinglleft = {
 Lslash = -46;
@@ -12218,6 +12260,7 @@ greater = -14;
 lessequal = -21;
 lslash = -15;
 onequarter = -10;
+onequarter.closed = -10;
 };
 h = {
 H = 0;
@@ -12263,6 +12306,7 @@ seveneighths = -23;
 six.numr = -26;
 zero.numr = -30;
 exclamdown.case = -17;
+four.numr.closed = -43;
 };
 i = {
 Saltillo = -16;
@@ -12738,6 +12782,7 @@ guillemetleft.case = -22;
 guillemetright.case = -41;
 guilsinglleft.case = -22;
 guilsinglright.case = -41;
+threequarters.closed = -17;
 };
 minute = {
 "@MMK_R_KO_colon" = 17;
@@ -12774,6 +12819,9 @@ two.numr = -63;
 w = -63;
 zero.numr = -60;
 hyphen.case = -77;
+four.numr.closed = -60;
+onequarter.closed = -77;
+threequarters.closed = -64;
 };
 n = {
 degree = -29;
@@ -13063,6 +13111,8 @@ v = -22;
 zero.numr = -23;
 bullet.case = -48;
 periodcentered.case = -47;
+four.numr.closed = -36;
+onequarter.closed = -8;
 };
 parenleft.case = {
 Hbar = -38;
@@ -13123,6 +13173,8 @@ yen = -17;
 zero.numr = -36;
 bullet.case = -49;
 periodcentered.case = -48;
+four.numr.closed = -39;
+threequarters.closed = -23;
 };
 parenright = {
 Oslash = 19;
@@ -13181,6 +13233,7 @@ seven.numr = -44;
 six.numr = -46;
 three.numr = -42;
 zero.numr = -50;
+four.numr.closed = -50;
 };
 perthousand = {
 quotedblleft = -93;
@@ -13216,6 +13269,7 @@ won = -16;
 x = -51;
 yen = -40;
 zero.numr = -29;
+threequarters.closed = -16;
 };
 plusminus = {
 i = -18;
@@ -13340,6 +13394,7 @@ sterling = -24;
 "je-cy" = -38;
 jdotless = -38;
 nhookleft = 0;
+onequarter.closed = -13;
 };
 quotedblleft = {
 Hbar = -24;
@@ -13644,6 +13699,7 @@ seven = {
 "@MMK_R_KO_colon" = 17;
 "@MMK_R_KO_comma" = -86;
 four = -45;
+four.closed = -45;
 };
 seven.dnom = {
 "@MMK_R_KO_colon" = 17;
@@ -13654,6 +13710,7 @@ seven.numr = {
 "@MMK_R_KO_comma" = 26;
 four.numr = -29;
 fraction = -26;
+four.numr.closed = -29;
 };
 seveneighths = {
 degree = -57;
@@ -14309,6 +14366,7 @@ seven.numr = -39;
 seveneighths = -23;
 six.numr = -26;
 zero.numr = -30;
+four.numr.closed = -43;
 };
 endash.case = {
 Lslash = -18;
@@ -14332,6 +14390,8 @@ three.numr = -36;
 threeeighths = -36;
 threequarters = -36;
 zero.numr = -46;
+four.numr.closed = -82;
+threequarters.closed = -36;
 };
 emdash.case = {
 dollar = -44;
@@ -14351,6 +14411,8 @@ three.numr = -36;
 threeeighths = -36;
 threequarters = -36;
 zero.numr = -46;
+four.numr.closed = -82;
+threequarters.closed = -36;
 };
 guillemetleft.case = {
 Lslash = -46;
@@ -14384,6 +14446,7 @@ greater = -14;
 lessequal = -21;
 lslash = -15;
 onequarter = -10;
+onequarter.closed = -10;
 };
 guilsinglleft.case = {
 Lslash = -46;
@@ -14414,6 +14477,7 @@ greater = -14;
 lessequal = -21;
 lslash = -15;
 onequarter = -10;
+onequarter.closed = -10;
 };
 exclamdown.case = {
 S = -9;
@@ -14463,6 +14527,7 @@ seven.numr = -44;
 six.numr = -46;
 three.numr = -42;
 zero.numr = -50;
+four.numr.closed = -50;
 };
 Eogonek = {
 "@MMK_R_KO_j" = -34;
@@ -15333,6 +15398,77 @@ quotedblright = -66;
 };
 iotavrachy = {
 quotedbl = -97;
+};
+four.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+one = -34;
+seven = -34;
+};
+four.dnom.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+};
+fourinferior.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+};
+four.numr.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+five.numr = 15;
+};
+foursuperior.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+};
+onequarter.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+degree = -44;
+endash = -25;
+guillemetleft = -19;
+guilsinglleft = -19;
+hyphen = -19;
+minus = -36;
+multiply = -53;
+parenright = -29;
+parenright.case = -20;
+plus = -36;
+question = -57;
+quotedbl = -44;
+quotedblleft = -38;
+quotedblright = -44;
+quoteleft = -37;
+quoteright = -38;
+quotesingle = -38;
+hyphen.case = -19;
+endash.case = -25;
+guillemetleft.case = -19;
+guilsinglleft.case = -19;
+};
+threequarters.closed = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+degree = -44;
+endash = -25;
+guillemetleft = -19;
+guilsinglleft = -19;
+hyphen = -19;
+minus = -36;
+multiply = -53;
+parenright = -29;
+parenright.case = -20;
+plus = -36;
+question = -57;
+quotedbl = -44;
+quotedblright = -44;
+quoteright = -38;
+quotesingle = -38;
+hyphen.case = -19;
+endash.case = -25;
+guillemetleft.case = -19;
+guilsinglleft.case = -19;
 };
 };
 "70D15AE9-D38C-43AF-B37D-5B18830B62EE" = {
@@ -21481,6 +21617,14 @@ exclamdown.case = 27;
 bullet.case = 27;
 "@MMK_R_KO_straightsingle" = -8;
 "@MMK_R_KO_straightdbl" = -8;
+four.closed = 27;
+four.tf.closed = 27;
+four.dnom.closed = 27;
+fourinferior.closed = 27;
+four.numr.closed = 27;
+foursuperior.closed = 27;
+onequarter.closed = 27;
+threequarters.closed = 27;
 };
 "@MMK_L_KO_greater" = {
 "@MMK_R_KO_A" = -40;
@@ -24313,6 +24457,14 @@ exclamdown.case = 27;
 bullet.case = 27;
 "@MMK_R_KO_straightsingle" = -24;
 "@MMK_R_KO_straightdbl" = -24;
+four.closed = 27;
+four.tf.closed = 27;
+four.dnom.closed = 27;
+fourinferior.closed = 27;
+four.numr.closed = 27;
+foursuperior.closed = 27;
+onequarter.closed = 27;
+threequarters.closed = 27;
 };
 "@MMK_L_KO_u" = {
 "@MMK_R_KO_A" = -3;
@@ -26124,6 +26276,8 @@ threeeighths = -28;
 threequarters = -28;
 zero.numr = -38;
 exclamdown.case = -24;
+four.numr.closed = -60;
+threequarters.closed = -28;
 };
 endash = {
 Lslash = -20;
@@ -26147,6 +26301,8 @@ three.numr = -28;
 threeeighths = -28;
 threequarters = -28;
 zero.numr = -38;
+four.numr.closed = -60;
+threequarters.closed = -28;
 };
 eogonek = {
 p = 5;
@@ -26187,6 +26343,7 @@ two.numr = -12;
 w = -8;
 x = -17;
 yen = -28;
+onequarter.closed = -10;
 };
 etilde = {
 T = -47;
@@ -26400,6 +26557,7 @@ five.numr = 21;
 four.numr = 15;
 fraction = -1;
 three.numr = 19;
+four.numr.closed = 15;
 };
 fiveeighths = {
 degree = -68;
@@ -26623,6 +26781,7 @@ greater = -13;
 lessequal = -18;
 lslash = -13;
 onequarter = -18;
+onequarter.closed = -18;
 };
 guilsinglleft = {
 Lslash = -41;
@@ -26653,6 +26812,7 @@ greater = -13;
 lessequal = -18;
 lslash = -13;
 onequarter = -18;
+onequarter.closed = -18;
 };
 h = {
 H = 0;
@@ -26698,6 +26858,7 @@ seveneighths = -20;
 six.numr = -16;
 zero.numr = -18;
 exclamdown.case = 4;
+four.numr.closed = -10;
 };
 i = {
 Saltillo = -10;
@@ -27173,6 +27334,7 @@ guillemetleft.case = -17;
 guillemetright.case = -38;
 guilsinglleft.case = -17;
 guilsinglright.case = -38;
+threequarters.closed = -11;
 };
 minute = {
 "@MMK_R_KO_colon" = 15;
@@ -27209,6 +27371,9 @@ two.numr = -35;
 w = -18;
 zero.numr = -20;
 hyphen.case = -16;
+four.numr.closed = -16;
+onequarter.closed = -38;
+threequarters.closed = -24;
 };
 n = {
 degree = -38;
@@ -27498,6 +27663,8 @@ v = -21;
 zero.numr = -17;
 bullet.case = -42;
 periodcentered.case = -39;
+four.numr.closed = -25;
+onequarter.closed = 14;
 };
 parenleft.case = {
 Hbar = -33;
@@ -27558,6 +27725,8 @@ yen = -15;
 zero.numr = -27;
 bullet.case = -43;
 periodcentered.case = -38;
+four.numr.closed = -33;
+threequarters.closed = -13;
 };
 parenright = {
 Oslash = 16;
@@ -27616,6 +27785,7 @@ seven.numr = -50;
 six.numr = -40;
 three.numr = -32;
 zero.numr = -44;
+four.numr.closed = -66;
 };
 perthousand = {
 quotedblleft = -126;
@@ -27651,6 +27821,7 @@ won = -11;
 x = -49;
 yen = -35;
 zero.numr = -23;
+threequarters.closed = -11;
 };
 plusminus = {
 i = -10;
@@ -27775,6 +27946,7 @@ sterling = -18;
 jdotless = -10;
 "je-cy" = -10;
 nhookleft = 4;
+onequarter.closed = -24;
 };
 quotedblleft = {
 Hbar = -14;
@@ -28079,6 +28251,7 @@ seven = {
 "@MMK_R_KO_colon" = 15;
 "@MMK_R_KO_comma" = -100;
 four = -45;
+four.closed = -45;
 };
 seven.dnom = {
 "@MMK_R_KO_colon" = 15;
@@ -28089,6 +28262,7 @@ seven.numr = {
 "@MMK_R_KO_comma" = 21;
 four.numr = -23;
 fraction = -26;
+four.numr.closed = -23;
 };
 seveneighths = {
 degree = -68;
@@ -28744,6 +28918,7 @@ seven.numr = -29;
 seveneighths = -20;
 six.numr = -16;
 zero.numr = -18;
+four.numr.closed = -10;
 };
 endash.case = {
 Lslash = -20;
@@ -28767,6 +28942,8 @@ three.numr = -28;
 threeeighths = -28;
 threequarters = -28;
 zero.numr = -38;
+four.numr.closed = -60;
+threequarters.closed = -28;
 };
 emdash.case = {
 dollar = -27;
@@ -28786,6 +28963,8 @@ three.numr = -28;
 threeeighths = -28;
 threequarters = -28;
 zero.numr = -38;
+four.numr.closed = -60;
+threequarters.closed = -28;
 };
 guillemetleft.case = {
 Lslash = -41;
@@ -28819,6 +28998,7 @@ greater = -13;
 lessequal = -18;
 lslash = -13;
 onequarter = -18;
+onequarter.closed = -18;
 };
 guilsinglleft.case = {
 Lslash = -41;
@@ -28849,6 +29029,7 @@ greater = -13;
 lessequal = -18;
 lslash = -13;
 onequarter = -18;
+onequarter.closed = -18;
 };
 exclamdown.case = {
 S = -4;
@@ -28898,6 +29079,7 @@ seven.numr = -50;
 six.numr = -40;
 three.numr = -32;
 zero.numr = -44;
+four.numr.closed = -66;
 };
 Ecircumflexgrave = {
 Icaron = 9;
@@ -29769,6 +29951,77 @@ quotedblright = -68;
 gmacron = {
 nhookleft = 0;
 };
+four.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+one = -23;
+seven = -23;
+};
+four.dnom.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+};
+fourinferior.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+};
+four.numr.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+five.numr = 21;
+};
+foursuperior.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+};
+onequarter.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+degree = -54;
+endash = -27;
+guillemetleft = -13;
+guilsinglleft = -13;
+hyphen = -5;
+minus = -31;
+multiply = -28;
+parenright = -21;
+parenright.case = -10;
+plus = -31;
+question = -56;
+quotedbl = -45;
+quotedblleft = -44;
+quotedblright = -45;
+quoteleft = -43;
+quoteright = -43;
+quotesingle = -43;
+hyphen.case = -5;
+endash.case = -27;
+guillemetleft.case = -13;
+guilsinglleft.case = -13;
+};
+threequarters.closed = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+degree = -54;
+endash = -27;
+guillemetleft = -13;
+guilsinglleft = -13;
+hyphen = -5;
+minus = -31;
+multiply = -28;
+parenright = -21;
+parenright.case = -10;
+plus = -31;
+question = -56;
+quotedbl = -45;
+quotedblright = -45;
+quoteright = -43;
+quotesingle = -43;
+hyphen.case = -5;
+endash.case = -27;
+guillemetleft.case = -13;
+guilsinglleft.case = -13;
+};
 };
 };
 metrics = (
@@ -29883,5 +30136,5 @@ KernOnRegenerateGroups = 1;
 KernOnVersion = "1.37";
 };
 versionMajor = 1;
-versionMinor = 106;
+versionMinor = 107;
 }

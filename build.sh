@@ -13,5 +13,6 @@ log() { echo -e "\n➡️  $1\n"; }
 log "Building Platenspeler..."
 gftools builder sources/config.yaml
 python sources/trim_instances.py
+python sources/add_optical_size.py
 
 log "✅ Build complete!"

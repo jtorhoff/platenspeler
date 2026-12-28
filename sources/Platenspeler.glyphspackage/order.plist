@@ -1284,5 +1284,13 @@ Macute,
 macute,
 Nhookleft,
 nhookleft,
-verticallinebelowcomb
+verticallinebelowcomb,
+four.closed,
+four.tf.closed,
+four.dnom.closed,
+fourinferior.closed,
+four.numr.closed,
+foursuperior.closed,
+onequarter.closed,
+threequarters.closed
 )

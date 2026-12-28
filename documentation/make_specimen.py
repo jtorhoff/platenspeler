@@ -128,7 +128,7 @@ def find_alternates(font, cmap):
     tries += [(text, None, "nl") for text in accented]
     for language in ("tr", "ca", "mh", "bg", "sr"):
         tries += [(char, None, language) for char in chars]
-    for feature in ("case", "tnum", "numr", "dnom"):
+    for feature in ("case", "tnum", "numr", "dnom", "ss01"):
         tries += [(char, feature, None) for char in chars]
     for text, feature, language in tries:
         glyphs = shaper.glyphs(text, feature, language)
