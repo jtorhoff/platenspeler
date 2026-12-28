@@ -7,11 +7,11 @@ layers = (
 layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
 shapes = (
 {
-pos = (28,-79);
+pos = (28,-99);
 ref = asciitilde;
 },
 {
-pos = (28,132);
+pos = (28,112);
 ref = asciitilde;
 }
 );
@@ -21,11 +21,11 @@ width = 659;
 layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
 shapes = (
 {
-pos = (50,-48);
+pos = (50,-68);
 ref = asciitilde;
 },
 {
-pos = (50,161);
+pos = (50,141);
 ref = asciitilde;
 }
 );
