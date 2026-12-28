@@ -54,6 +54,7 @@ LANGUAGES = [
     ("de", "Deutsch", "Eine Schallplatte hat auf jeder Seite eine einzige lange Rille. Die Nadel folgt ihr vom Rand bis zum Etikett, und schon kleinste Auslenkungen genügen, um daraus Musik zu machen."),
     ("fr", "Français", "Un disque n’a qu’un seul long sillon par face. L’aiguille le suit du bord jusqu’à l’étiquette, et ses parois la font bouger juste assez pour créer de la musique."),
     ("es", "Español", "Un disco tiene un solo surco largo en cada cara. La aguja lo sigue desde el borde hasta la etiqueta, y sus paredes la mueven lo justo para que suene la música."),
+    ("pt", "Português", "Cada lado de um disco tem um só sulco, longo e contínuo. A agulha vai da borda ao rótulo, e as pequenas vibrações do caminho são suficientes para criar música."),
     ("pl", "Polski", "Płyta ma po każdej stronie jeden długi rowek. Igła podąża nim od krawędzi aż do etykiety, a jego ścianki poruszają nią akurat tyle, by powstała muzyka."),
     ("cs", "Čeština", "Deska má na každé straně jednu dlouhou drážku. Jehla ji sleduje od okraje až ke štítku a stěny drážky s ní pohybují právě tolik, aby vznikla hudba."),
     ("hu", "Magyar", "A lemez mindkét oldalán egyetlen hosszú barázda fut. A tű a szélétől a címkéig követi, a barázda falai pedig épp annyira mozgatják, hogy zene szülessen."),
