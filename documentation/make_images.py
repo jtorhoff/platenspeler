@@ -25,7 +25,7 @@ WEIGHTS = ["Thin", "Light", "Regular", "Medium", "Bold"]
 
 class Font:
     def __init__(self, weight):
-        path = str(FONTS / f"GroefSans-{weight}.ttf")
+        path = str(FONTS / f"Platenspeler-{weight}.ttf")
         self.shaper = hb.Font(hb.Face(hb.Blob.from_file_path(path)))
         # Outlines are taken at 1000 units (the font's em) and scaled later.
         self.outlines = skia.Font(skia.Typeface.MakeFromFile(path), 1000)
@@ -103,7 +103,7 @@ def title():
     def disc(radius, color):
         canvas.drawCircle(x, y, radius, skia.Paint(AntiAlias=True, Color=rgb(color)))
 
-    disc(800, GREEN)
+    disc(640, GREEN)
     for i in range(23):
         groove = skia.Paint(
             AntiAlias=True,
@@ -111,13 +111,12 @@ def title():
             Style=skia.Paint.kStroke_Style,
             StrokeWidth=5.5 if i % 5 == 2 else 1.4,
         )
-        canvas.drawCircle(x, y, 784 - 22 * i, groove)
-    disc(245, PINK)
+        canvas.drawCircle(x, y, 626 - 17 * i, groove)
+    disc(215, PINK)
     disc(34, GREEN)
 
     font = Font("Bold")
-    fill(canvas, font.path("Groef", MARGIN, 300, 290), GREEN)
-    fill(canvas, font.path("Sans", MARGIN, 560, 290), GREEN)
+    fill(canvas, font.path("Platenspeler", MARGIN - 18, 262, 262), GREEN)
     return surface
 
 
@@ -264,7 +263,7 @@ def main():
         pixels = draw().makeImageSnapshot().toarray(
             colorType=skia.kRGBA_8888_ColorType
         )
-        path = output / f"groefsans{number:02}.jpg"
+        path = output / f"platenspeler{number:02}.jpg"
         Image.fromarray(pixels).convert("RGB").save(
             path, quality=95, subsampling=0, icc_profile=srgb
         )

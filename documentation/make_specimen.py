@@ -23,10 +23,10 @@ from make_images import TEXT
 
 DOCS = Path(__file__).resolve().parent
 FONTS = DOCS.parent / "fonts"
-VARIABLE = FONTS / "variable" / "GroefSans[wght].ttf"
-ITALIC = FONTS / "variable" / "GroefSans-Italic[wght].ttf"
-WEBFONT = FONTS / "webfonts" / "GroefSans[wght].woff2"
-ITALIC_WEBFONT = FONTS / "webfonts" / "GroefSans-Italic[wght].woff2"
+VARIABLE = FONTS / "variable" / "Platenspeler[wght].ttf"
+ITALIC = FONTS / "variable" / "Platenspeler-Italic[wght].ttf"
+WEBFONT = FONTS / "webfonts" / "Platenspeler[wght].woff2"
+ITALIC_WEBFONT = FONTS / "webfonts" / "Platenspeler-Italic[wght].woff2"
 
 WEIGHTS = [
     (100, "Thin", "Platenspeler", "nl"),

@@ -2,7 +2,7 @@
 
     venv/bin/python sources/make_italic.py [output file] [angle]
 
-Reads GroefSans.glyphspackage and writes GroefSans-Italic.glyphs next to it.
+Reads Platenspeler.glyphspackage and writes Platenspeler-Italic.glyphs next to it.
 Run it again after changing the upright source, then rebuild the fonts. Edits
 made by hand in the italic source are overwritten.
 
@@ -399,11 +399,11 @@ def rename(font, angle):
 
 
 def main():
-    output = SOURCES / "GroefSans-Italic.glyphs"
+    output = SOURCES / "Platenspeler-Italic.glyphs"
     if len(sys.argv) > 1:
         output = Path(sys.argv[1])
     angle = float(sys.argv[2]) if len(sys.argv) > 2 else ANGLE
-    font = glyphsLib.GSFont(str(SOURCES / "GroefSans.glyphspackage"))
+    font = glyphsLib.GSFont(str(SOURCES / "Platenspeler.glyphspackage"))
     if angle:
         slant(font, angle)
         rename(font, angle)

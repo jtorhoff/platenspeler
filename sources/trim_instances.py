@@ -1,7 +1,7 @@
 """Keep only the family's own weights in the menus of the variable fonts.
 
 gftools adds a named style for every standard weight within the range of the
-axis, including ExtraLight and SemiBold, which Groef Sans does not have. The
+axis, including ExtraLight and SemiBold, which Platenspeler does not have. The
 design is not affected: every weight in between can still be set by number.
 """
 
