@@ -36,6 +36,12 @@ WEIGHTS = [
     (700, "Bold", "Πικάπ", "el"),
 ]
 
+# The first text in the field to type in. It shows what is typical of the font:
+# W, w and Q, the 7 and the 4, and an i with and without a notch.
+TRY = "Which Quartz hi-fi won in 1974?"
+TRY_SIZE = 48
+TRY_SIZES = [12, 14, 16, 20, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200]
+
 # (language, weight, size class, text); "italic" in the class sets it in italic
 HEADLINES = [
     ("en", 700, "xl", "Side A starts quietly"),
@@ -245,7 +251,7 @@ def glyph_cells(font, italic):
 
 
 def check_coverage(font):
-    texts = [text for *_, text in HEADLINES]
+    texts = [TRY] + [text for *_, text in HEADLINES]
     texts += [name + text for _, name, text in LANGUAGES]
     texts += [word for _, _, word, _ in WEIGHTS]
     texts += [text for *_, paragraphs in SIZES for text in paragraphs]
@@ -266,6 +272,15 @@ def build():
         f'</span><span class="word italic" lang="{language}">{word}</span>'
         f'<span class="name">{name} {weight}</span></li>'
         for weight, name, word, language in WEIGHTS
+    )
+    styles = "\n".join(
+        f'<div class="style"><h3>{name} {weight}</h3>'
+        f'<p style="font-weight:{weight}">{escape(TRY)}</p></div>'
+        for weight, name, *_ in WEIGHTS
+    )
+    try_sizes = "".join(
+        f'<option value="{size}"{" selected" if size == TRY_SIZE else ""}>{size} px</option>'
+        for size in TRY_SIZES
     )
     headlines = "\n".join(
         f'<p class="{size}" lang="{language}" style="font-weight:{weight}">'
@@ -306,6 +321,10 @@ def build():
         "COUNT": f"{count:,}",
         "GROOVES": grooves,
         "WEIGHTS": weights,
+        "TRY": escape(TRY),
+        "TRY_SIZE": str(TRY_SIZE),
+        "TRY_SIZES": try_sizes,
+        "STYLES": styles,
         "HEADLINES": headlines,
         "SIZES": sizes,
         "LANGUAGES": languages,
