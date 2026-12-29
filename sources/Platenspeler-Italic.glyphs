@@ -355,6 +355,22 @@ sub t t by t_t;
 tag = liga;
 },
 {
+code = "# The i has a notch at the start of a word only. Every glyph that is not
+# listed here as a space, punctuation or symbol counts as part of a word.
+@InWord = [$[not name matches \"^(ampersand|anoteleia|approxequal|asciicircum|asciitilde|asterisk|at|backslash|baht|bar|bitcoin|braceleft|braceright|bracketleft|bracketright|brokenbar|bullet|cent|colon|comma|copyright|currency|dagger|daggerdbl|degree|divide|dollar|dong|dottedCircle|downArrow|ellipsis|emdash|emspace|endash|enspace|equal|euro|exclam|exclamdown|figurespace|greater|greaterequal|guillemetleft|guillemetright|guilsinglleft|guilsinglright|hairspace|hryvnia|hyphen|hyphentwo|infinity|integral|leftArrow|leftRightArrow|less|lessequal|lineseparator|liraTurkish|logicalnot|lowernumeral-greek|lozenge|minus|minute|multiply|narrownbspace|nbspace|nonbreakinghyphen|northEastArrow|northWestArrow|notequal|numbersign|numeral-greek|numero|paragraph|paragraphseparator|parenleft|parenright|partialdiff|percent|period|perthousand|plus|plusminus|product|question|questiondown|questiongreek|quotedbl|quotedblbase|quotedblleft|quotedblright|quoteleft|quoteright|quotesinglbase|quotesingle|radical|registered|rightArrow|ruble|rupeeIndian|second|section|semicolon|sheqel|slash|southEastArrow|southWestArrow|space|sterling|summation|tenge|thinspace|trademark|tugrik|underscore|upArrow|upDownArrow|won|yen|zerowidthspace)(.case)?$\"]];
+@CyrillicLetter = [$[name contains \"-cy\"]];
+@Apostrophe = [quoteright quotesingle apostrophemod];
+@PlainI = [i idotless iacute ibreve icircumflex idieresis idotaccent igrave imacron iogonek itilde ij icaron ijacute i-cy yi-cy ihookabove idotbelow];
+@StartI = [i.start idotless.start iacute.start ibreve.start icircumflex.start idieresis.start idotaccent.start igrave.start imacron.start iogonek.start itilde.start ij.start icaron.start ijacute.start i-cy.start yi-cy.start ihookabove.start idotbelow.start];
+lookup NotchedI {
+	ignore sub @InWord @PlainI';
+	ignore sub @CyrillicLetter @Apostrophe @PlainI';
+	sub @PlainI' by @StartI;
+} NotchedI;
+";
+tag = calt;
+},
+{
 code = "sub four by four.closed;
 sub four.tf by four.tf.closed;
 sub four.dnom by four.dnom.closed;
@@ -77214,6 +77230,699 @@ ref = four.dnom.closed;
 width = 798;
 }
 );
+},
+{
+color = 6;
+glyphname = i.start;
+kernLeft = KO_i_start;
+kernRight = KO_i;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+pos = "(103, 0)";
+}
+);
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+closed = 1;
+nodes = (
+(41,0,l),
+(164,0,l),
+(262,560,l),
+(65,560,l),
+(49,466,l),
+(123,466,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(297,747,o),
+(265,778,o),
+(228,778,cs),
+(190,778,o),
+(159,747,o),
+(159,709,cs),
+(159,672,o),
+(190,640,o),
+(228,640,cs),
+(265,640,o),
+(297,672,o),
+(297,709,cs)
+);
+}
+);
+width = 288;
+},
+{
+anchors = (
+{
+name = bottom;
+pos = "(84, 0)";
+}
+);
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+closed = 1;
+nodes = (
+(61,0,l),
+(106,0,l),
+(204,560,l),
+(77,560,l),
+(71,524,l),
+(153,524,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(247,738,o),
+(230,755,o),
+(210,755,cs),
+(189,755,o),
+(173,738,o),
+(173,718,cs),
+(173,698,o),
+(189,681,o),
+(210,681,cs),
+(230,681,o),
+(247,698,o),
+(247,718,cs)
+);
+}
+);
+width = 239;
+}
+);
+metricRight = "=l";
+},
+{
+color = 6;
+glyphname = idotless.start;
+kernLeft = KO_idotless_start;
+kernRight = KO_q;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+pos = "(97, 0)";
+},
+{
+name = ogonek;
+pos = "(157, 0)";
+},
+{
+name = top;
+pos = "(195, 560)";
+}
+);
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+closed = 1;
+nodes = (
+(35,0,l),
+(158,0,l),
+(256,560,l),
+(59,560,l),
+(43,466,l),
+(117,466,l)
+);
+}
+);
+width = 276;
+},
+{
+anchors = (
+{
+name = bottom;
+pos = "(74, 0)";
+},
+{
+name = ogonek;
+pos = "(95, 0)";
+},
+{
+name = top;
+pos = "(172, 560)";
+}
+);
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+closed = 1;
+nodes = (
+(51,0,l),
+(96,0,l),
+(194,560,l),
+(67,560,l),
+(61,524,l),
+(143,524,l)
+);
+}
+);
+width = 222;
+}
+);
+metricRight = "=i";
+},
+{
+color = 10;
+glyphname = iacute.start;
+kernLeft = KO_iacute_start;
+kernRight = KO_jacute;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (73,0);
+ref = acutecomb;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (27,0);
+ref = acutecomb;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = ibreve.start;
+kernRight = KO_jacute;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-18,0);
+ref = brevecomb.narrow;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (6,0);
+ref = brevecomb.narrow;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = icircumflex.start;
+kernLeft = KO_icircumflex_start;
+kernRight = KO_jacute;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-29,0);
+ref = circumflexcomb.narrow;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-9,0);
+ref = circumflexcomb.narrow;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = idieresis.start;
+kernLeft = KO_idieresis_start;
+kernRight = KO_jacute;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+pos = (18,0);
+ref = idotless.start;
+},
+{
+pos = (-20,0);
+ref = dieresiscomb.narrow;
+}
+);
+width = 312;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+pos = (12,0);
+ref = idotless.start;
+},
+{
+pos = (-15,0);
+ref = dieresiscomb.narrow;
+}
+);
+width = 246;
+}
+);
+},
+{
+color = 10;
+glyphname = idotaccent.start;
+kernLeft = KO_iacute_start;
+kernRight = KO_l;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (52,0);
+ref = dotaccentcomb;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (23,0);
+ref = dotaccentcomb;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = igrave.start;
+kernLeft = KO_igrave_start;
+kernRight = KO_l;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-16,0);
+ref = gravecomb;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (32,0);
+ref = gravecomb;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = imacron.start;
+kernLeft = KO_imacron_start;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-45,0);
+ref = macroncomb.narrow;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-64,0);
+ref = macroncomb.narrow;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = iogonek.start;
+kernRight = KO_l;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (52,0);
+ref = dotaccentcomb;
+},
+{
+pos = (6,0);
+ref = ogonekcomb;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (23,0);
+ref = dotaccentcomb;
+},
+{
+pos = (-62,0);
+ref = ogonekcomb;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = itilde.start;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-30,0);
+ref = tildecomb.narrow;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (3,0);
+ref = tildecomb.narrow;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = ij.start;
+kernLeft = KO_i_start;
+kernRight = KO_i;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = i.start;
+},
+{
+pos = (280,0);
+ref = j;
+}
+);
+width = 565;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = i.start;
+},
+{
+pos = (201,0);
+ref = j;
+}
+);
+width = 484;
+}
+);
+},
+{
+color = 10;
+glyphname = icaron.start;
+kernLeft = KO_idotless_start;
+kernRight = KO_q;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-30,0);
+ref = caroncomb;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (-9,0);
+ref = caroncomb;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = ijacute.start;
+kernLeft = KO_i_start;
+kernRight = KO_i;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = iacute.start;
+},
+{
+pos = (278,0);
+ref = jacute;
+}
+);
+width = 568;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = iacute.start;
+},
+{
+pos = (229,0);
+ref = jacute;
+}
+);
+width = 514;
+}
+);
+},
+{
+color = 10;
+glyphname = "i-cy.start";
+kernLeft = KO_i_start;
+kernRight = KO_i;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = i.start;
+}
+);
+width = 288;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = i.start;
+}
+);
+width = 239;
+}
+);
+},
+{
+color = 10;
+glyphname = "yi-cy.start";
+kernLeft = KO_idieresis_start;
+kernRight = KO_jacute;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idieresis.start;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idieresis.start;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = ihookabove.start;
+kernLeft = KO_idotless_start;
+kernRight = KO_q;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (35,0);
+ref = hookabovecomb;
+}
+);
+width = 276;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = idotless.start;
+},
+{
+pos = (25,0);
+ref = hookabovecomb;
+}
+);
+width = 222;
+}
+);
+},
+{
+color = 10;
+glyphname = idotbelow.start;
+kernLeft = KO_i_start;
+kernRight = KO_i;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = i.start;
+},
+{
+pos = (92,0);
+ref = dotbelowcomb;
+}
+);
+width = 288;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = i.start;
+},
+{
+pos = (73,0);
+ref = dotbelowcomb;
+}
+);
+width = 239;
+}
+);
 }
 );
 instances = (
@@ -82203,6 +82912,7 @@ Alphavaria = -3;
 "@MMK_R_KO_colon" = 17;
 "@MMK_R_KO_comma" = 26;
 "@MMK_R_KO_f" = -22;
+"@MMK_R_KO_iacute_start" = 5;
 "@MMK_R_KO_l" = 5;
 "@MMK_R_KO_s" = -3;
 "@MMK_R_KO_t" = -39;
@@ -82213,6 +82923,7 @@ Iogonek = 11;
 iogonek = 19;
 "@MMK_R_KO_straightsingle" = -95;
 "@MMK_R_KO_straightdbl" = -95;
+iogonek.start = 19;
 };
 "@MMK_L_KO_asciicircum" = {
 "@MMK_R_KO_A" = -54;
@@ -82233,6 +82944,7 @@ iogonek = 19;
 "@MMK_R_KO_d" = -9;
 "@MMK_R_KO_f" = -21;
 "@MMK_R_KO_g" = -8;
+"@MMK_R_KO_iacute_start" = -13;
 "@MMK_R_KO_l" = -13;
 "@MMK_R_KO_n" = -10;
 "@MMK_R_KO_o" = -9;
@@ -82261,6 +82973,7 @@ iogonek = 19;
 "@MMK_R_KO_d" = -11;
 "@MMK_R_KO_f" = -41;
 "@MMK_R_KO_g" = -11;
+"@MMK_R_KO_iacute_start" = -20;
 "@MMK_R_KO_l" = -20;
 "@MMK_R_KO_n" = -19;
 "@MMK_R_KO_o" = -12;
@@ -82298,6 +83011,9 @@ iogonek = 19;
 "@MMK_R_KO_guillemetright" = -18;
 "@MMK_R_KO_hyphen" = -98;
 "@MMK_R_KO_i" = -17;
+"@MMK_R_KO_i_start" = -17;
+"@MMK_R_KO_iacute_start" = -16;
+"@MMK_R_KO_idotless_start" = -18;
 "@MMK_R_KO_j" = -38;
 "@MMK_R_KO_l" = -16;
 "@MMK_R_KO_n" = -17;
@@ -82339,6 +83055,7 @@ iogonek = 19;
 "@MMK_R_KO_d" = -2;
 "@MMK_R_KO_f" = -3;
 "@MMK_R_KO_g" = -2;
+"@MMK_R_KO_iacute_start" = 1;
 "@MMK_R_KO_l" = 1;
 "@MMK_R_KO_n" = -1;
 "@MMK_R_KO_o" = -2;
@@ -82372,6 +83089,9 @@ iogonek = 19;
 "@MMK_R_KO_guillemetleft" = -27;
 "@MMK_R_KO_guillemetright" = -9;
 "@MMK_R_KO_i" = -5;
+"@MMK_R_KO_i_start" = -5;
+"@MMK_R_KO_iacute_start" = -2;
+"@MMK_R_KO_idotless_start" = -2;
 "@MMK_R_KO_j" = -28;
 "@MMK_R_KO_l" = -2;
 "@MMK_R_KO_n" = 1;
@@ -82414,6 +83134,9 @@ iogonek = 19;
 "@MMK_R_KO_guillemetright" = -65;
 "@MMK_R_KO_hyphen" = -54;
 "@MMK_R_KO_i" = -14;
+"@MMK_R_KO_i_start" = -14;
+"@MMK_R_KO_iacute_start" = -13;
+"@MMK_R_KO_idotless_start" = -11;
 "@MMK_R_KO_j" = 53;
 "@MMK_R_KO_l" = -13;
 "@MMK_R_KO_n" = -64;
@@ -82433,6 +83156,7 @@ iogonek = 19;
 "@MMK_R_KO_w" = -57;
 "@MMK_R_KO_x" = -56;
 "@MMK_R_KO_z" = -57;
+iogonek.start = 4;
 jcircumflex = -10;
 "@MMK_R_KO_CYR_LeftHook" = 25;
 Alphavaria = -2;
@@ -82499,6 +83223,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetright" = -52;
 "@MMK_R_KO_hyphen" = -50;
 "@MMK_R_KO_i" = -10;
+"@MMK_R_KO_i_start" = -10;
+"@MMK_R_KO_iacute_start" = -9;
+"@MMK_R_KO_idotless_start" = -11;
 "@MMK_R_KO_j" = 55;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -46;
@@ -82529,6 +83256,7 @@ iogonek = 4;
 "@MMK_R_KO_straightdbl" = -14;
 "@MMK_R_KO_Nhookleft" = 61;
 "@MMK_R_KO_nhookleft" = 69;
+iogonek.start = 4;
 };
 "@MMK_L_KO_bracketleft.case" = {
 "@MMK_R_KO_A" = -7;
@@ -82593,6 +83321,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetleft" = -8;
 "@MMK_R_KO_guillemetright" = -39;
 "@MMK_R_KO_i" = -20;
+"@MMK_R_KO_i_start" = -20;
+"@MMK_R_KO_iacute_start" = -15;
+"@MMK_R_KO_idotless_start" = -15;
 "@MMK_R_KO_j" = -36;
 "@MMK_R_KO_l" = -15;
 "@MMK_R_KO_n" = -14;
@@ -82738,6 +83469,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetright" = -9;
 "@MMK_R_KO_hyphen" = -76;
 "@MMK_R_KO_i" = -14;
+"@MMK_R_KO_i_start" = -14;
+"@MMK_R_KO_iacute_start" = -6;
+"@MMK_R_KO_idotless_start" = -7;
 "@MMK_R_KO_j" = -34;
 "@MMK_R_KO_l" = -6;
 "@MMK_R_KO_n" = -6;
@@ -82814,6 +83548,7 @@ iogonek = 4;
 "@MMK_R_KO_d" = -34;
 "@MMK_R_KO_f" = -2;
 "@MMK_R_KO_g" = -33;
+"@MMK_R_KO_iacute_start" = -11;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -12;
 "@MMK_R_KO_o" = -34;
@@ -82953,6 +83688,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetleft" = -14;
 "@MMK_R_KO_guillemetright" = -49;
 "@MMK_R_KO_i" = -17;
+"@MMK_R_KO_i_start" = -17;
+"@MMK_R_KO_iacute_start" = -14;
+"@MMK_R_KO_idotless_start" = -14;
 "@MMK_R_KO_j" = -43;
 "@MMK_R_KO_l" = -14;
 "@MMK_R_KO_n" = -13;
@@ -82999,6 +83737,7 @@ iogonek = 4;
 "@MMK_R_KO_d" = -8;
 "@MMK_R_KO_f" = -13;
 "@MMK_R_KO_g" = -9;
+"@MMK_R_KO_iacute_start" = -14;
 "@MMK_R_KO_l" = -14;
 "@MMK_R_KO_n" = -15;
 "@MMK_R_KO_o" = -9;
@@ -83526,6 +84265,7 @@ threequarters.closed = 47;
 "@MMK_R_KO_d" = -3;
 "@MMK_R_KO_f" = -31;
 "@MMK_R_KO_g" = -3;
+"@MMK_R_KO_iacute_start" = -11;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -9;
 "@MMK_R_KO_o" = -3;
@@ -83578,6 +84318,9 @@ threequarters.closed = 47;
 "@MMK_R_KO_guillemetright" = -8;
 "@MMK_R_KO_hyphen" = -25;
 "@MMK_R_KO_i" = -13;
+"@MMK_R_KO_i_start" = -13;
+"@MMK_R_KO_iacute_start" = -9;
+"@MMK_R_KO_idotless_start" = -8;
 "@MMK_R_KO_j" = -41;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -8;
@@ -83650,6 +84393,9 @@ threequarters.closed = 47;
 "@MMK_R_KO_guillemetright" = -44;
 "@MMK_R_KO_hyphen" = 3;
 "@MMK_R_KO_i" = -10;
+"@MMK_R_KO_i_start" = -10;
+"@MMK_R_KO_iacute_start" = -7;
+"@MMK_R_KO_idotless_start" = -7;
 "@MMK_R_KO_j" = -30;
 "@MMK_R_KO_l" = -7;
 "@MMK_R_KO_n" = -8;
@@ -83717,6 +84463,9 @@ threequarters.closed = 47;
 "@MMK_R_KO_guillemetleft" = 2;
 "@MMK_R_KO_guillemetright" = -25;
 "@MMK_R_KO_i" = -13;
+"@MMK_R_KO_i_start" = -13;
+"@MMK_R_KO_iacute_start" = -10;
+"@MMK_R_KO_idotless_start" = -10;
 "@MMK_R_KO_j" = -28;
 "@MMK_R_KO_l" = -10;
 "@MMK_R_KO_n" = -8;
@@ -84243,6 +84992,7 @@ sheqel = 0;
 "@MMK_R_KO_d" = -8;
 "@MMK_R_KO_f" = -6;
 "@MMK_R_KO_g" = -8;
+"@MMK_R_KO_iacute_start" = -11;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -11;
 "@MMK_R_KO_o" = -8;
@@ -84270,6 +85020,7 @@ sheqel = 0;
 "@MMK_R_KO_d" = 2;
 "@MMK_R_KO_f" = -27;
 "@MMK_R_KO_g" = 2;
+"@MMK_R_KO_iacute_start" = 0;
 "@MMK_R_KO_l" = 0;
 "@MMK_R_KO_n" = 2;
 "@MMK_R_KO_o" = -1;
@@ -84343,6 +85094,7 @@ sheqel = 0;
 "@MMK_R_KO_d" = -12;
 "@MMK_R_KO_f" = -44;
 "@MMK_R_KO_g" = -12;
+"@MMK_R_KO_iacute_start" = -14;
 "@MMK_R_KO_l" = -14;
 "@MMK_R_KO_n" = -13;
 "@MMK_R_KO_o" = -13;
@@ -84370,6 +85122,7 @@ sheqel = 0;
 "@MMK_R_KO_d" = -63;
 "@MMK_R_KO_f" = -63;
 "@MMK_R_KO_g" = -63;
+"@MMK_R_KO_iacute_start" = -64;
 "@MMK_R_KO_l" = -64;
 "@MMK_R_KO_n" = -63;
 "@MMK_R_KO_o" = -63;
@@ -84490,6 +85243,9 @@ sheqel = 0;
 "@MMK_R_KO_guillemetleft" = -27;
 "@MMK_R_KO_guillemetright" = -6;
 "@MMK_R_KO_i" = -3;
+"@MMK_R_KO_i_start" = -3;
+"@MMK_R_KO_iacute_start" = 7;
+"@MMK_R_KO_idotless_start" = -6;
 "@MMK_R_KO_j" = -29;
 "@MMK_R_KO_l" = 7;
 "@MMK_R_KO_n" = -6;
@@ -84756,6 +85512,9 @@ sheqel = 0;
 "@MMK_R_KO_guillemetright" = -40;
 "@MMK_R_KO_hyphen" = -44;
 "@MMK_R_KO_i" = -2;
+"@MMK_R_KO_i_start" = -2;
+"@MMK_R_KO_iacute_start" = -3;
+"@MMK_R_KO_idotless_start" = -3;
 "@MMK_R_KO_j" = 51;
 "@MMK_R_KO_l" = -3;
 "@MMK_R_KO_n" = -30;
@@ -84858,6 +85617,9 @@ Alphavaria = -2;
 "@MMK_R_KO_guillemetright" = -4;
 "@MMK_R_KO_hyphen" = -5;
 "@MMK_R_KO_i" = -3;
+"@MMK_R_KO_i_start" = -3;
+"@MMK_R_KO_iacute_start" = 6;
+"@MMK_R_KO_idotless_start" = 6;
 "@MMK_R_KO_j" = -15;
 "@MMK_R_KO_l" = 6;
 "@MMK_R_KO_n" = 4;
@@ -84955,6 +85717,9 @@ Alphavaria = -2;
 "@MMK_R_KO_guillemetright" = -14;
 "@MMK_R_KO_hyphen" = -59;
 "@MMK_R_KO_i" = -14;
+"@MMK_R_KO_i_start" = -14;
+"@MMK_R_KO_iacute_start" = -11;
+"@MMK_R_KO_idotless_start" = -11;
 "@MMK_R_KO_j" = -35;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -11;
@@ -85010,6 +85775,9 @@ Alphavaria = -2;
 "@MMK_R_KO_guillemetleft" = 1;
 "@MMK_R_KO_guillemetright" = -44;
 "@MMK_R_KO_i" = -14;
+"@MMK_R_KO_i_start" = -14;
+"@MMK_R_KO_iacute_start" = -11;
+"@MMK_R_KO_idotless_start" = -11;
 "@MMK_R_KO_j" = -35;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -11;
@@ -85060,6 +85828,7 @@ Alphavaria = -2;
 "@MMK_R_KO_guillemetleft" = -22;
 "@MMK_R_KO_guillemetright" = -41;
 "@MMK_R_KO_hyphen" = -10;
+"@MMK_R_KO_iacute_start" = -12;
 "@MMK_R_KO_l" = -12;
 "@MMK_R_KO_n" = -12;
 "@MMK_R_KO_o" = -11;
@@ -85094,6 +85863,7 @@ Alphavaria = -2;
 "@MMK_R_KO_comma" = 26;
 "@MMK_R_KO_d" = -14;
 "@MMK_R_KO_f" = -21;
+"@MMK_R_KO_iacute_start" = -16;
 "@MMK_R_KO_l" = -16;
 "@MMK_R_KO_n" = -15;
 "@MMK_R_KO_o" = -15;
@@ -85206,6 +85976,9 @@ Alphavaria = -2;
 "@MMK_R_KO_guillemetright" = -6;
 "@MMK_R_KO_hyphen" = -23;
 "@MMK_R_KO_i" = -5;
+"@MMK_R_KO_i_start" = -5;
+"@MMK_R_KO_iacute_start" = 7;
+"@MMK_R_KO_idotless_start" = -6;
 "@MMK_R_KO_j" = -27;
 "@MMK_R_KO_l" = 7;
 "@MMK_R_KO_n" = -5;
@@ -85252,6 +86025,9 @@ Alphavaria = -2;
 "@MMK_R_KO_g" = -18;
 "@MMK_R_KO_guillemetright" = -15;
 "@MMK_R_KO_i" = -14;
+"@MMK_R_KO_i_start" = -14;
+"@MMK_R_KO_iacute_start" = -8;
+"@MMK_R_KO_idotless_start" = -1;
 "@MMK_R_KO_j" = -12;
 "@MMK_R_KO_l" = -8;
 "@MMK_R_KO_n" = -8;
@@ -85330,6 +86106,9 @@ Alphavaria = -2;
 "@MMK_R_KO_guillemetright" = -90;
 "@MMK_R_KO_hyphen" = -124;
 "@MMK_R_KO_i" = -12;
+"@MMK_R_KO_i_start" = -12;
+"@MMK_R_KO_iacute_start" = -11;
+"@MMK_R_KO_idotless_start" = -48;
 "@MMK_R_KO_j" = -29;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -47;
@@ -85421,10 +86200,17 @@ Alphavaria = -2;
 "@MMK_R_KO_hbar" = -5;
 "@MMK_R_KO_hyphen" = -125;
 "@MMK_R_KO_i" = 5;
+"@MMK_R_KO_i_start" = 5;
+"@MMK_R_KO_iacute_start" = 8;
 "@MMK_R_KO_icircumflex" = 40;
+"@MMK_R_KO_icircumflex_start" = 40;
 "@MMK_R_KO_idieresis" = 40;
+"@MMK_R_KO_idieresis_start" = 40;
+"@MMK_R_KO_idotless_start" = -23;
 "@MMK_R_KO_igrave" = 40;
+"@MMK_R_KO_igrave_start" = 40;
 "@MMK_R_KO_imacron" = 20;
+"@MMK_R_KO_imacron_start" = 20;
 "@MMK_R_KO_j" = -15;
 "@MMK_R_KO_l" = 8;
 "@MMK_R_KO_lslash" = -10;
@@ -85458,8 +86244,11 @@ Alphapsiliperispomeni = 25;
 Alphapsiliperispomeniprosgegrammeni = 25;
 Saltillo = 20;
 ibreve = 40;
+ibreve.start = 40;
 iogonek = 50;
+iogonek.start = 50;
 itilde = 40;
+itilde.start = 40;
 jcircumflex = 20;
 one = 20;
 saltillo = 20;
@@ -85516,10 +86305,17 @@ Alphavaria = -10;
 "@MMK_R_KO_hbar" = -5;
 "@MMK_R_KO_hyphen" = -60;
 "@MMK_R_KO_i" = 8;
+"@MMK_R_KO_i_start" = 8;
+"@MMK_R_KO_iacute_start" = 12;
 "@MMK_R_KO_icircumflex" = 40;
+"@MMK_R_KO_icircumflex_start" = 40;
 "@MMK_R_KO_idieresis" = 40;
+"@MMK_R_KO_idieresis_start" = 40;
+"@MMK_R_KO_idotless_start" = -23;
 "@MMK_R_KO_igrave" = 40;
+"@MMK_R_KO_igrave_start" = 40;
 "@MMK_R_KO_imacron" = 20;
+"@MMK_R_KO_imacron_start" = 20;
 "@MMK_R_KO_j" = -12;
 "@MMK_R_KO_l" = 12;
 "@MMK_R_KO_n" = -40;
@@ -85552,8 +86348,11 @@ Alphapsiliperispomeni = 25;
 Alphapsiliperispomeniprosgegrammeni = 25;
 Saltillo = 20;
 ibreve = 40;
+ibreve.start = 40;
 iogonek = 50;
+iogonek.start = 50;
 itilde = 40;
+itilde.start = 40;
 jcircumflex = 20;
 one = 20;
 saltillo = 20;
@@ -85591,6 +86390,9 @@ Alphavaria = -10;
 "@MMK_R_KO_guillemetright" = -69;
 "@MMK_R_KO_hyphen" = -58;
 "@MMK_R_KO_i" = -9;
+"@MMK_R_KO_i_start" = -9;
+"@MMK_R_KO_iacute_start" = -8;
+"@MMK_R_KO_idotless_start" = -48;
 "@MMK_R_KO_j" = -28;
 "@MMK_R_KO_l" = -8;
 "@MMK_R_KO_n" = -47;
@@ -85702,6 +86504,7 @@ Alphavaria = -10;
 "@MMK_R_KO_d" = -76;
 "@MMK_R_KO_f" = -27;
 "@MMK_R_KO_g" = -75;
+"@MMK_R_KO_iacute_start" = 2;
 "@MMK_R_KO_l" = 2;
 "@MMK_R_KO_n" = -50;
 "@MMK_R_KO_o" = -76;
@@ -85905,6 +86708,9 @@ Alphavaria = -10;
 "@MMK_R_KO_guillemetright" = -29;
 "@MMK_R_KO_hyphen" = -29;
 "@MMK_R_KO_i" = -2;
+"@MMK_R_KO_i_start" = -2;
+"@MMK_R_KO_iacute_start" = -3;
+"@MMK_R_KO_idotless_start" = -19;
 "@MMK_R_KO_j" = -22;
 "@MMK_R_KO_l" = -3;
 "@MMK_R_KO_n" = -18;
@@ -86449,6 +87255,9 @@ threequarters.closed = 32;
 "@MMK_R_KO_f" = -38;
 "@MMK_R_KO_g" = -28;
 "@MMK_R_KO_i" = -23;
+"@MMK_R_KO_i_start" = -23;
+"@MMK_R_KO_iacute_start" = -21;
+"@MMK_R_KO_idotless_start" = -18;
 "@MMK_R_KO_j" = -46;
 "@MMK_R_KO_l" = -21;
 "@MMK_R_KO_n" = -20;
@@ -87590,6 +88399,7 @@ exclam = -16;
 guillemetright = -26;
 guilsinglright = -26;
 i = -16;
+i.start = -16;
 j = -36;
 p = -12;
 parenleft = -7;
@@ -87620,6 +88430,7 @@ guillemetright = -38;
 guilsinglleft = -17;
 guilsinglright = -38;
 i = -23;
+i.start = -23;
 j = -41;
 p = -20;
 parenleft = -11;
@@ -87700,6 +88511,7 @@ braceleft = -55;
 braceright = 11;
 degree = -15;
 ellipsis = -33;
+icaron.start = -8;
 period = -35;
 v = -56;
 icaron = -8;
@@ -87797,7 +88609,9 @@ euro = -48;
 exclamdown = -14;
 germandbls = -20;
 idotless = -46;
+idotless.start = -46;
 imacron = 79;
+imacron.start = 79;
 "infinity" = -55;
 jcircumflex = 101;
 less = -51;
@@ -87941,9 +88755,18 @@ u = -3;
 dagger = {
 "@MMK_R_KO_colon" = 17;
 "@MMK_R_KO_comma" = 26;
+"@MMK_R_KO_i_start" = 0;
+"@MMK_R_KO_iacute_start" = 0;
+"@MMK_R_KO_icircumflex_start" = 0;
+"@MMK_R_KO_idotless_start" = 0;
+"@MMK_R_KO_igrave_start" = 0;
+"@MMK_R_KO_imacron_start" = 0;
 comma = -13;
 dagger = 32;
 daggerdbl = 44;
+ibreve.start = 0;
+iogonek.start = 0;
+itilde.start = 0;
 parenright = -13;
 parenright.case = -26;
 period = -10;
@@ -87954,12 +88777,21 @@ Alphaoxia = -2;
 daggerdbl = {
 "@MMK_R_KO_colon" = 17;
 "@MMK_R_KO_comma" = 26;
+"@MMK_R_KO_i_start" = 0;
+"@MMK_R_KO_iacute_start" = 0;
+"@MMK_R_KO_icircumflex_start" = 0;
+"@MMK_R_KO_idotless_start" = 0;
+"@MMK_R_KO_igrave_start" = 0;
+"@MMK_R_KO_imacron_start" = 0;
 A = -38;
 Aring = -38;
 C = 22;
 O = 22;
 comma = -15;
 daggerdbl = 34;
+ibreve.start = 0;
+iogonek.start = 0;
+itilde.start = 0;
 parenright.case = -28;
 period = -12;
 Alphaoxia = -2;
@@ -87997,6 +88829,7 @@ guillemetright = -15;
 guilsinglright = -15;
 hyphen = -83;
 i = -18;
+i.start = -18;
 j = -39;
 p = -12;
 parenright = -20;
@@ -88037,6 +88870,7 @@ dieresistonos = {
 };
 divide = {
 i = -18;
+i.start = -18;
 };
 dollar = {
 "@MMK_R_KO_colon" = 17;
@@ -88172,7 +89006,9 @@ five.numr = -34;
 fiveeighths = -34;
 four.numr = -82;
 icircumflex = -14;
+icircumflex.start = -14;
 igrave = -14;
+igrave.start = -14;
 nine.numr = -42;
 numbersign = -42;
 seven.numr = -49;
@@ -88197,6 +89033,7 @@ comma = -24;
 dollar = -16;
 equal = -13;
 i = -18;
+i.start = -18;
 "infinity" = -12;
 j = -40;
 minus = -25;
@@ -88613,6 +89450,7 @@ bracketright = -51;
 bracketright.case = -51;
 greater = -45;
 i = -13;
+i.start = -13;
 j = -34;
 parenright = -45;
 parenright.case = -48;
@@ -88644,6 +89482,7 @@ braceright.case = -64;
 degree = -15;
 exclamdown = -11;
 icircumflex = -9;
+icircumflex.start = -9;
 jcircumflex = -10;
 less = -25;
 lslash = -41;
@@ -88758,6 +89597,22 @@ t_f = -15;
 t_t = -15;
 underscore = -23;
 };
+i.start = {
+Saltillo = -16;
+a = -3;
+bracketright = -10;
+g = -3;
+germandbls = 0;
+i = 2;
+j = -47;
+ordmasculine = -15;
+q = -3;
+saltillo = -20;
+t = -15;
+t_f = -15;
+t_t = -15;
+underscore = -23;
+};
 iacute = {
 bracketright = 1;
 g = 0;
@@ -88771,6 +89626,19 @@ ibreve = 11;
 igrave = 29;
 "@MMK_R_KO_idieresis" = 53;
 };
+iacute.start = {
+"@MMK_R_KO_idieresis" = 53;
+bracketright = 1;
+g = 0;
+ibreve = 11;
+icaron = 56;
+igrave = 29;
+ihookabove = 17;
+itilde = 20;
+jacute = 8;
+q = 0;
+rcaron = 8;
+};
 ibreve = {
 T = 18;
 icaron = 38;
@@ -88778,11 +89646,42 @@ igrave = 37;
 ibreve = -4;
 itilde = -8;
 };
+ibreve.start = {
+T = 18;
+ibreve = -4;
+icaron = 38;
+igrave = 37;
+itilde = -8;
+};
+icaron.start = {
+"@MMK_R_KO_hbar" = -40;
+"@MMK_R_KO_idieresis" = 33;
+"@MMK_R_KO_quotedbl" = 3;
+"@MMK_R_KO_quotesingle" = 3;
+backslash = -14;
+braceright = -7;
+ibreve = 37;
+icaron = 82;
+igrave = 55;
+ihookabove = 43;
+imacron = 41;
+itilde = 12;
+quotedbl = -8;
+quotesingle = -8;
+rcaron = -4;
+trademark = -28;
+};
 icircumflex = {
 g = 0;
 icircumflex = 33;
 q = 0;
 itilde = -10;
+};
+icircumflex.start = {
+g = 0;
+icircumflex = 33;
+itilde = -10;
+q = 0;
 };
 idieresis = {
 Idieresis = 39;
@@ -88806,7 +89705,45 @@ itilde = 6;
 jcircumflex = -4;
 igrave = 35;
 };
+idieresis.start = {
+"@MMK_R_KO_idieresis" = 49;
+Idieresis = 39;
+dagger = -12;
+exclam = 32;
+g = 0;
+i = 12;
+ibreve = 7;
+icaron = 35;
+icircumflex = 44;
+igrave = 35;
+itilde = 6;
+jcircumflex = -4;
+parenright = 42;
+q = 0;
+quotedbl = 57;
+quotedblleft = 37;
+quotedblright = 57;
+quoteleft = 37;
+quoteright = 57;
+quotesingle = 57;
+};
 idotaccent = {
+b = 14;
+g = 0;
+h = 14;
+hcircumflex = 14;
+idotaccent = 22;
+k = 14;
+kcommaaccent = 14;
+l = 14;
+lcommaaccent.loclMAH = 14;
+q = 0;
+saltillo = -14;
+t = -15;
+t_f = -15;
+t_t = -15;
+};
+idotaccent.start = {
 b = 14;
 g = 0;
 h = 14;
@@ -88827,7 +89764,17 @@ idotbelow = {
 jcircumflex = -2;
 nhookleft = 53;
 };
+idotbelow.start = {
+"@MMK_R_KO_j" = -29;
+jcircumflex = -2;
+nhookleft = 53;
+};
 idotless = {
+bracketright = -46;
+parenright = -30;
+underscore = -21;
+};
+idotless.start = {
 bracketright = -46;
 parenright = -30;
 underscore = -21;
@@ -88839,6 +89786,25 @@ parenright = -16;
 quotedbl = 2;
 quotedblright = 2;
 quotesingle = 2;
+};
+igrave.start = {
+bracketright = -8;
+g = 0;
+parenright = -16;
+quotedbl = 2;
+quotedblright = 2;
+quotesingle = 2;
+};
+ihookabove.start = {
+"@MMK_R_KO_idieresis" = 11;
+icaron = 45;
+igrave = 17;
+ihookabove = 8;
+imacron = 6;
+trademark = -46;
+};
+ij.start = {
+nhookleft = 31;
 };
 imacron = {
 "@MMK_R_KO_colon" = 17;
@@ -88912,6 +89878,78 @@ icaron = 36;
 "@MMK_R_KO_igrave" = 16;
 itilde = -3;
 };
+imacron.start = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+"@MMK_R_KO_idieresis" = 12;
+"@MMK_R_KO_igrave" = 16;
+C = 15;
+G = 15;
+I = 84;
+N = 84;
+P = 84;
+S = 35;
+T = 87;
+V = 88;
+b = 47;
+bracketright = 80;
+comma = 15;
+d = -2;
+dagger = 20;
+emdash = -14;
+emdash.case = -14;
+endash = -14;
+endash.case = -14;
+exclam = 45;
+f = 14;
+f_b = 14;
+f_f = 14;
+f_f_b = 14;
+f_f_h = 14;
+f_f_i = 14;
+f_f_j = 14;
+f_f_k = 14;
+f_f_l = 14;
+f_f_t = 14;
+f_h = 14;
+f_j = 14;
+f_k = 14;
+f_t = 14;
+fi = 14;
+fl = 14;
+h = 47;
+i = 39;
+iacute = 47;
+ibreve = 103;
+icaron = 36;
+idotaccent = 53;
+imacron = 98;
+itilde = -3;
+j = -4;
+k = 47;
+kcommaaccent = 47;
+l = 47;
+lacute = 47;
+lcaron = 47;
+lcommaaccent = 47;
+lcommaaccent.loclMAH = 47;
+parenleft = 34;
+parenright = 75;
+period = 15;
+quotedbl = 73;
+quotedblleft = 74;
+quotedblright = 73;
+quoteleft = 74;
+quoteright = 73;
+quotesingle = 73;
+s = 2;
+scaron = 1;
+t = 6;
+t_f = 6;
+t_t = 6;
+thorn = 47;
+z = -7;
+};
 "infinity" = {
 "@MMK_R_KO_colon" = 17;
 "@MMK_R_KO_comma" = 26;
@@ -88978,6 +90016,20 @@ jdotless = -42;
 jcircumflex = -11;
 nhookleft = 37;
 };
+iogonek.start = {
+"@MMK_R_KO_j" = -42;
+b = 14;
+bracketright = 19;
+h = 14;
+iogonek = 25;
+j = 38;
+jcircumflex = -11;
+jdotless = -42;
+k = 14;
+l = 14;
+nhookleft = 37;
+p = 3;
+};
 itilde = {
 "@MMK_R_KO_colon" = 17;
 "@MMK_R_KO_comma" = 26;
@@ -89036,6 +90088,65 @@ jcircumflex = -2;
 ihookabove = -4;
 "@MMK_R_KO_idieresis" = 14;
 "@MMK_R_KO_igrave" = 3;
+};
+itilde.start = {
+"@MMK_R_KO_colon" = 17;
+"@MMK_R_KO_comma" = 26;
+"@MMK_R_KO_idieresis" = 14;
+"@MMK_R_KO_igrave" = 3;
+"@MMK_R_KO_imacron" = -2;
+"@MMK_R_KO_quotedbl" = 30;
+"@MMK_R_KO_quotesingle" = 30;
+N = 44;
+a = -2;
+b = 25;
+bracketright = 30;
+comma = 15;
+dagger = 2;
+emdash = -14;
+emdash.case = -14;
+exclam = 29;
+f = 6;
+f_b = 6;
+f_f = 6;
+f_f_b = 6;
+f_f_h = 6;
+f_f_i = 6;
+f_f_j = 6;
+f_f_k = 6;
+f_f_l = 6;
+f_f_t = 6;
+f_h = 6;
+f_j = 6;
+f_k = 6;
+f_t = 6;
+fi = 6;
+fl = 6;
+h = 25;
+i = 27;
+iacute = 16;
+ibreve = -12;
+icaron = 33;
+icircumflex = 43;
+idieresis = 74;
+idotaccent = 37;
+igrave = 40;
+ihookabove = -4;
+itilde = 34;
+j = -9;
+jcircumflex = -2;
+k = 25;
+l = 25;
+parenright = 48;
+period = 15;
+quotedbl = 60;
+quotedblright = 60;
+quoteright = 60;
+quotesingle = 60;
+s = 2;
+t = 4;
+t_f = 4;
+t_t = 4;
 };
 j = {
 iogonek = 27;
@@ -89182,6 +90293,7 @@ guilsinglleft = -22;
 guilsinglright = -41;
 hryvnia = -14;
 i = -17;
+i.start = -17;
 "infinity" = -10;
 j = -43;
 nine.numr = -27;
@@ -89229,6 +90341,7 @@ fiveeighths = -60;
 four.numr = -60;
 hyphen = -77;
 i = -69;
+i.start = -69;
 nine.numr = -62;
 one.numr = -77;
 oneeighth = -77;
@@ -89511,15 +90624,23 @@ greaterequal = -31;
 hbar = -16;
 hryvnia = -37;
 iacute = -20;
+iacute.start = -20;
 icircumflex = 7;
+icircumflex.start = 7;
 idieresis = 41;
+idieresis.start = 41;
 idotless = -30;
+idotless.start = -30;
 igrave = 0;
+igrave.start = 0;
 imacron = 74;
+imacron.start = 74;
 "infinity" = -47;
 integral = -15;
 iogonek = 74;
+iogonek.start = 74;
 itilde = 3;
+itilde.start = 3;
 jcircumflex = 99;
 less = -45;
 lessequal = -49;
@@ -89681,8 +90802,11 @@ eight.numr = -20;
 fiveeighths = -16;
 hryvnia = -15;
 i = -18;
+i.start = -18;
 icircumflex = -12;
+icircumflex.start = -12;
 imacron = -12;
+imacron.start = -12;
 "infinity" = -7;
 j = -43;
 nine.numr = -27;
@@ -89707,6 +90831,7 @@ threequarters.closed = -16;
 };
 plusminus = {
 i = -18;
+i.start = -18;
 "infinity" = -10;
 j = -40;
 nine.numr = -15;
@@ -89783,9 +90908,13 @@ exclamdown = -48;
 g = -101;
 greater = -26;
 hbar = -14;
+icaron.start = -7;
 idieresis = 35;
+idieresis.start = 35;
 igrave = 7;
+igrave.start = 7;
 imacron = 72;
+imacron.start = 72;
 less = -129;
 lessequal = -124;
 lslash = -43;
@@ -89815,8 +90944,11 @@ ampersand = -17;
 dollar = -27;
 euro = -62;
 icircumflex = -11;
+icircumflex.start = -11;
 imacron = -11;
+imacron.start = -11;
 iogonek = 41;
+iogonek.start = 41;
 j = -39;
 jcircumflex = -18;
 lessequal = -18;
@@ -89847,7 +90979,10 @@ comma = -49;
 dollar = -24;
 exclamdown = -40;
 hbar = -18;
+icaron.start = 37;
+ihookabove.start = -23;
 imacron = 92;
+imacron.start = 92;
 "infinity" = -84;
 less = -134;
 lslash = -53;
@@ -89873,6 +91008,7 @@ a = -95;
 comma = -49;
 e = -109;
 g = -101;
+icaron.start = -7;
 numbersign = -76;
 o = -109;
 scaron = -56;
@@ -89886,7 +91022,10 @@ braceright.case = -12;
 dollar = -22;
 exclamdown = -41;
 hbar = -18;
+icaron.start = 37;
+ihookabove.start = -23;
 imacron = 92;
+imacron.start = 92;
 multiply = -76;
 numbersign = -69;
 sterling = -22;
@@ -89903,11 +91042,17 @@ Oslash = -43;
 Schwa = -31;
 euro = -70;
 hbar = -14;
+icaron.start = -6;
 icircumflex = 0;
+icircumflex.start = 0;
 idieresis = 35;
+idieresis.start = 35;
 igrave = 7;
+igrave.start = 7;
 imacron = 72;
+imacron.start = 72;
 itilde = 3;
+itilde.start = 3;
 lslash = -43;
 numbersign = -68;
 icaron = -6;
@@ -89921,6 +91066,7 @@ ampersand = -17;
 dollar = -27;
 euro = -62;
 iogonek = 41;
+iogonek.start = 41;
 j = -39;
 lessequal = -18;
 lslash = -42;
@@ -89948,11 +91094,18 @@ greater = -26;
 hbar = -14;
 hryvnia = -50;
 iacute = -20;
+iacute.start = -20;
+icaron.start = -6;
 icircumflex = 0;
+icircumflex.start = 0;
 idieresis = 35;
+idieresis.start = 35;
 igrave = 7;
+igrave.start = 7;
 imacron = 72;
+imacron.start = 72;
 itilde = 3;
+itilde.start = 3;
 less = -64;
 lessequal = -58;
 lslash = -43;
@@ -90198,14 +91351,22 @@ germandbls = -21;
 greater = -18;
 hryvnia = -24;
 iacute = -14;
+iacute.start = -14;
 ibreve = 17;
+ibreve.start = 17;
+icaron.start = -13;
 icircumflex = 15;
+icircumflex.start = 15;
 idieresis = 49;
+idieresis.start = 49;
 igrave = 19;
+igrave.start = 19;
 imacron = 81;
+imacron.start = 81;
 "infinity" = -34;
 integral = -55;
 itilde = 12;
+itilde.start = 12;
 jcircumflex = 14;
 less = -35;
 lslash = -39;
@@ -90731,6 +91892,14 @@ semicolon = -10;
 slash = -26;
 colon.case = -9;
 };
+"yi-cy.start" = {
+"@MMK_R_KO_hbar" = -10;
+"@MMK_R_KO_idieresis" = 72;
+asterisk = 6;
+backslash = 18;
+bracketright = 11;
+parenright = 8;
+};
 ytilde = {
 bracketright = -38;
 };
@@ -90813,7 +91982,9 @@ five.numr = -34;
 fiveeighths = -34;
 four.numr = -82;
 icircumflex = -14;
+icircumflex.start = -14;
 igrave = -14;
+igrave.start = -14;
 nine.numr = -42;
 numbersign = -42;
 seven.numr = -49;
@@ -90862,6 +92033,7 @@ degree = -15;
 exclamdown = -11;
 exclamdown.case = -11;
 icircumflex = -9;
+icircumflex.start = -9;
 jcircumflex = -10;
 less = -25;
 lslash = -41;
@@ -91655,10 +92827,17 @@ iogonek = 8;
 "@MMK_R_KO_hbar" = -7;
 "@MMK_R_KO_hyphen" = -58;
 "@MMK_R_KO_i" = -7;
+"@MMK_R_KO_i_start" = -7;
+"@MMK_R_KO_iacute_start" = -6;
 "@MMK_R_KO_icircumflex" = 3;
+"@MMK_R_KO_icircumflex_start" = 3;
 "@MMK_R_KO_idieresis" = 19;
+"@MMK_R_KO_idieresis_start" = 19;
+"@MMK_R_KO_idotless_start" = -17;
 "@MMK_R_KO_igrave" = 9;
+"@MMK_R_KO_igrave_start" = 9;
 "@MMK_R_KO_imacron" = 45;
+"@MMK_R_KO_imacron_start" = 45;
 "@MMK_R_KO_j" = -26;
 "@MMK_R_KO_l" = -6;
 "@MMK_R_KO_lslash" = -41;
@@ -91791,10 +92970,17 @@ iogonek = 8;
 "@MMK_R_KO_hbar" = 0;
 "@MMK_R_KO_hyphen" = -124;
 "@MMK_R_KO_i" = -10;
+"@MMK_R_KO_i_start" = -10;
+"@MMK_R_KO_iacute_start" = -9;
 "@MMK_R_KO_icircumflex" = 3;
+"@MMK_R_KO_icircumflex_start" = 3;
 "@MMK_R_KO_idieresis" = 1;
+"@MMK_R_KO_idieresis_start" = 1;
+"@MMK_R_KO_idotless_start" = -17;
 "@MMK_R_KO_igrave" = 2;
+"@MMK_R_KO_igrave_start" = 2;
 "@MMK_R_KO_imacron" = 2;
+"@MMK_R_KO_imacron_start" = 2;
 "@MMK_R_KO_j" = -27;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_lslash" = 2;
@@ -96755,6 +97941,7 @@ Alphavaria = 5;
 "@MMK_R_KO_colon" = 15;
 "@MMK_R_KO_comma" = 21;
 "@MMK_R_KO_f" = -5;
+"@MMK_R_KO_iacute_start" = 7;
 "@MMK_R_KO_l" = 7;
 "@MMK_R_KO_s" = -1;
 "@MMK_R_KO_t" = -8;
@@ -96765,6 +97952,7 @@ Iogonek = 2;
 iogonek = 4;
 "@MMK_R_KO_straightsingle" = -105;
 "@MMK_R_KO_straightdbl" = -105;
+iogonek.start = 4;
 };
 "@MMK_L_KO_asciicircum" = {
 "@MMK_R_KO_A" = -57;
@@ -96785,6 +97973,7 @@ iogonek = 4;
 "@MMK_R_KO_d" = -11;
 "@MMK_R_KO_f" = -13;
 "@MMK_R_KO_g" = -10;
+"@MMK_R_KO_iacute_start" = -14;
 "@MMK_R_KO_l" = -14;
 "@MMK_R_KO_n" = -13;
 "@MMK_R_KO_o" = -12;
@@ -96813,6 +98002,7 @@ iogonek = 4;
 "@MMK_R_KO_d" = -10;
 "@MMK_R_KO_f" = -21;
 "@MMK_R_KO_g" = -10;
+"@MMK_R_KO_iacute_start" = -17;
 "@MMK_R_KO_l" = -17;
 "@MMK_R_KO_n" = -17;
 "@MMK_R_KO_o" = -11;
@@ -96850,6 +98040,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetright" = -28;
 "@MMK_R_KO_hyphen" = -53;
 "@MMK_R_KO_i" = -16;
+"@MMK_R_KO_i_start" = -16;
+"@MMK_R_KO_iacute_start" = -16;
+"@MMK_R_KO_idotless_start" = -24;
 "@MMK_R_KO_j" = -21;
 "@MMK_R_KO_l" = -16;
 "@MMK_R_KO_n" = -23;
@@ -96891,6 +98084,7 @@ iogonek = 4;
 "@MMK_R_KO_d" = -2;
 "@MMK_R_KO_f" = -1;
 "@MMK_R_KO_g" = -2;
+"@MMK_R_KO_iacute_start" = -1;
 "@MMK_R_KO_l" = -1;
 "@MMK_R_KO_n" = -2;
 "@MMK_R_KO_o" = -2;
@@ -96924,6 +98118,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetleft" = -32;
 "@MMK_R_KO_guillemetright" = -15;
 "@MMK_R_KO_i" = -4;
+"@MMK_R_KO_i_start" = -4;
+"@MMK_R_KO_iacute_start" = -2;
+"@MMK_R_KO_idotless_start" = -3;
 "@MMK_R_KO_j" = -8;
 "@MMK_R_KO_l" = -2;
 "@MMK_R_KO_n" = -1;
@@ -96966,6 +98163,9 @@ iogonek = 4;
 "@MMK_R_KO_guillemetright" = -59;
 "@MMK_R_KO_hyphen" = -33;
 "@MMK_R_KO_i" = -3;
+"@MMK_R_KO_i_start" = -3;
+"@MMK_R_KO_iacute_start" = -3;
+"@MMK_R_KO_idotless_start" = -2;
 "@MMK_R_KO_j" = 67;
 "@MMK_R_KO_l" = -3;
 "@MMK_R_KO_n" = -42;
@@ -96985,6 +98185,7 @@ iogonek = 4;
 "@MMK_R_KO_w" = -41;
 "@MMK_R_KO_x" = -42;
 "@MMK_R_KO_z" = -37;
+iogonek.start = 0;
 jcircumflex = 21;
 "@MMK_R_KO_CYR_LeftHook" = 53;
 Alphavaria = 4;
@@ -97051,6 +98252,9 @@ iogonek = 0;
 "@MMK_R_KO_guillemetright" = -73;
 "@MMK_R_KO_hyphen" = -56;
 "@MMK_R_KO_i" = -7;
+"@MMK_R_KO_i_start" = -7;
+"@MMK_R_KO_iacute_start" = -7;
+"@MMK_R_KO_idotless_start" = -9;
 "@MMK_R_KO_j" = 63;
 "@MMK_R_KO_l" = -7;
 "@MMK_R_KO_n" = -40;
@@ -97081,6 +98285,7 @@ iogonek = 0;
 "@MMK_R_KO_straightdbl" = -13;
 "@MMK_R_KO_Nhookleft" = 37;
 "@MMK_R_KO_nhookleft" = 43;
+iogonek.start = 0;
 };
 "@MMK_L_KO_bracketleft.case" = {
 "@MMK_R_KO_A" = -1;
@@ -97145,6 +98350,9 @@ iogonek = 0;
 "@MMK_R_KO_guillemetleft" = -9;
 "@MMK_R_KO_guillemetright" = -45;
 "@MMK_R_KO_i" = -15;
+"@MMK_R_KO_i_start" = -15;
+"@MMK_R_KO_iacute_start" = -13;
+"@MMK_R_KO_idotless_start" = -13;
 "@MMK_R_KO_j" = -19;
 "@MMK_R_KO_l" = -13;
 "@MMK_R_KO_n" = -12;
@@ -97290,6 +98498,9 @@ iogonek = 0;
 "@MMK_R_KO_guillemetright" = -10;
 "@MMK_R_KO_hyphen" = -20;
 "@MMK_R_KO_i" = -3;
+"@MMK_R_KO_i_start" = -3;
+"@MMK_R_KO_iacute_start" = -1;
+"@MMK_R_KO_idotless_start" = -1;
 "@MMK_R_KO_j" = -7;
 "@MMK_R_KO_l" = -1;
 "@MMK_R_KO_n" = -1;
@@ -97366,6 +98577,7 @@ iogonek = 0;
 "@MMK_R_KO_d" = -43;
 "@MMK_R_KO_f" = -3;
 "@MMK_R_KO_g" = -42;
+"@MMK_R_KO_iacute_start" = -11;
 "@MMK_R_KO_l" = -11;
 "@MMK_R_KO_n" = -15;
 "@MMK_R_KO_o" = -45;
@@ -97505,6 +98717,9 @@ iogonek = 0;
 "@MMK_R_KO_guillemetleft" = -11;
 "@MMK_R_KO_guillemetright" = -51;
 "@MMK_R_KO_i" = -22;
+"@MMK_R_KO_i_start" = -22;
+"@MMK_R_KO_iacute_start" = -20;
+"@MMK_R_KO_idotless_start" = -20;
 "@MMK_R_KO_j" = -26;
 "@MMK_R_KO_l" = -20;
 "@MMK_R_KO_n" = -19;
@@ -97551,6 +98766,7 @@ iogonek = 0;
 "@MMK_R_KO_d" = -6;
 "@MMK_R_KO_f" = -4;
 "@MMK_R_KO_g" = -7;
+"@MMK_R_KO_iacute_start" = -8;
 "@MMK_R_KO_l" = -8;
 "@MMK_R_KO_n" = -7;
 "@MMK_R_KO_o" = -7;
@@ -98078,6 +99294,7 @@ threequarters.closed = 27;
 "@MMK_R_KO_d" = -2;
 "@MMK_R_KO_f" = -8;
 "@MMK_R_KO_g" = -2;
+"@MMK_R_KO_iacute_start" = -9;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -8;
 "@MMK_R_KO_o" = -2;
@@ -98130,6 +99347,9 @@ threequarters.closed = 27;
 "@MMK_R_KO_guillemetright" = -13;
 "@MMK_R_KO_hyphen" = -16;
 "@MMK_R_KO_i" = -14;
+"@MMK_R_KO_i_start" = -11;
+"@MMK_R_KO_iacute_start" = -10;
+"@MMK_R_KO_idotless_start" = -8;
 "@MMK_R_KO_j" = -16;
 "@MMK_R_KO_l" = -10;
 "@MMK_R_KO_n" = -8;
@@ -98202,6 +99422,9 @@ threequarters.closed = 27;
 "@MMK_R_KO_guillemetright" = -47;
 "@MMK_R_KO_hyphen" = 1;
 "@MMK_R_KO_i" = -12;
+"@MMK_R_KO_i_start" = -12;
+"@MMK_R_KO_iacute_start" = -9;
+"@MMK_R_KO_idotless_start" = -9;
 "@MMK_R_KO_j" = -16;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -9;
@@ -98269,6 +99492,9 @@ threequarters.closed = 27;
 "@MMK_R_KO_guillemetleft" = 2;
 "@MMK_R_KO_guillemetright" = -16;
 "@MMK_R_KO_i" = -4;
+"@MMK_R_KO_i_start" = -4;
+"@MMK_R_KO_iacute_start" = -2;
+"@MMK_R_KO_idotless_start" = -2;
 "@MMK_R_KO_j" = -6;
 "@MMK_R_KO_l" = -2;
 "@MMK_R_KO_n" = -2;
@@ -98795,6 +100021,7 @@ bitcoin = 63;
 "@MMK_R_KO_d" = -7;
 "@MMK_R_KO_f" = -1;
 "@MMK_R_KO_g" = -7;
+"@MMK_R_KO_iacute_start" = -2;
 "@MMK_R_KO_l" = -2;
 "@MMK_R_KO_n" = -6;
 "@MMK_R_KO_o" = -7;
@@ -98822,6 +100049,7 @@ bitcoin = 63;
 "@MMK_R_KO_d" = -3;
 "@MMK_R_KO_f" = -13;
 "@MMK_R_KO_g" = -3;
+"@MMK_R_KO_iacute_start" = -5;
 "@MMK_R_KO_l" = -5;
 "@MMK_R_KO_n" = -3;
 "@MMK_R_KO_o" = -3;
@@ -98895,6 +100123,7 @@ bitcoin = 63;
 "@MMK_R_KO_d" = -12;
 "@MMK_R_KO_f" = -19;
 "@MMK_R_KO_g" = -12;
+"@MMK_R_KO_iacute_start" = -20;
 "@MMK_R_KO_l" = -20;
 "@MMK_R_KO_n" = -19;
 "@MMK_R_KO_o" = -13;
@@ -98922,6 +100151,7 @@ bitcoin = 63;
 "@MMK_R_KO_d" = -16;
 "@MMK_R_KO_f" = -13;
 "@MMK_R_KO_g" = -16;
+"@MMK_R_KO_iacute_start" = -20;
 "@MMK_R_KO_l" = -20;
 "@MMK_R_KO_n" = -18;
 "@MMK_R_KO_o" = -16;
@@ -99042,6 +100272,9 @@ bitcoin = 63;
 "@MMK_R_KO_guillemetleft" = -25;
 "@MMK_R_KO_guillemetright" = -9;
 "@MMK_R_KO_i" = 3;
+"@MMK_R_KO_i_start" = 3;
+"@MMK_R_KO_iacute_start" = 8;
+"@MMK_R_KO_idotless_start" = -1;
 "@MMK_R_KO_j" = -2;
 "@MMK_R_KO_l" = 8;
 "@MMK_R_KO_n" = 0;
@@ -99308,6 +100541,9 @@ bitcoin = 63;
 "@MMK_R_KO_guillemetright" = -34;
 "@MMK_R_KO_hyphen" = -27;
 "@MMK_R_KO_i" = -2;
+"@MMK_R_KO_i_start" = -2;
+"@MMK_R_KO_iacute_start" = -1;
+"@MMK_R_KO_idotless_start" = -1;
 "@MMK_R_KO_j" = 68;
 "@MMK_R_KO_l" = -1;
 "@MMK_R_KO_n" = -21;
@@ -99410,6 +100646,9 @@ Alphavaria = 4;
 "@MMK_R_KO_guillemetright" = -7;
 "@MMK_R_KO_hyphen" = 3;
 "@MMK_R_KO_i" = 5;
+"@MMK_R_KO_i_start" = 5;
+"@MMK_R_KO_iacute_start" = 11;
+"@MMK_R_KO_idotless_start" = 11;
 "@MMK_R_KO_j" = 26;
 "@MMK_R_KO_l" = 11;
 "@MMK_R_KO_n" = 12;
@@ -99507,6 +100746,9 @@ Alphavaria = 4;
 "@MMK_R_KO_guillemetright" = -14;
 "@MMK_R_KO_hyphen" = -50;
 "@MMK_R_KO_i" = -11;
+"@MMK_R_KO_i_start" = -11;
+"@MMK_R_KO_iacute_start" = -9;
+"@MMK_R_KO_idotless_start" = -9;
 "@MMK_R_KO_j" = -15;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -9;
@@ -99562,6 +100804,9 @@ Alphavaria = 4;
 "@MMK_R_KO_guillemetleft" = -2;
 "@MMK_R_KO_guillemetright" = -49;
 "@MMK_R_KO_i" = -11;
+"@MMK_R_KO_i_start" = -11;
+"@MMK_R_KO_iacute_start" = -9;
+"@MMK_R_KO_idotless_start" = -9;
 "@MMK_R_KO_j" = -15;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -9;
@@ -99612,6 +100857,7 @@ Alphavaria = 4;
 "@MMK_R_KO_guillemetleft" = -17;
 "@MMK_R_KO_guillemetright" = -38;
 "@MMK_R_KO_hyphen" = -5;
+"@MMK_R_KO_iacute_start" = -18;
 "@MMK_R_KO_l" = -18;
 "@MMK_R_KO_n" = -18;
 "@MMK_R_KO_o" = -11;
@@ -99646,6 +100892,7 @@ Alphavaria = 4;
 "@MMK_R_KO_comma" = 21;
 "@MMK_R_KO_d" = -8;
 "@MMK_R_KO_f" = -7;
+"@MMK_R_KO_iacute_start" = -8;
 "@MMK_R_KO_l" = -8;
 "@MMK_R_KO_n" = -7;
 "@MMK_R_KO_o" = -9;
@@ -99758,6 +101005,9 @@ Alphavaria = 4;
 "@MMK_R_KO_guillemetright" = -9;
 "@MMK_R_KO_hyphen" = -13;
 "@MMK_R_KO_i" = -3;
+"@MMK_R_KO_i_start" = -1;
+"@MMK_R_KO_iacute_start" = 1;
+"@MMK_R_KO_idotless_start" = -1;
 "@MMK_R_KO_j" = -7;
 "@MMK_R_KO_l" = 1;
 "@MMK_R_KO_n" = -4;
@@ -99804,6 +101054,9 @@ Alphavaria = 4;
 "@MMK_R_KO_g" = -28;
 "@MMK_R_KO_guillemetright" = -18;
 "@MMK_R_KO_i" = -17;
+"@MMK_R_KO_i_start" = -17;
+"@MMK_R_KO_iacute_start" = -14;
+"@MMK_R_KO_idotless_start" = -9;
 "@MMK_R_KO_j" = 0;
 "@MMK_R_KO_l" = -14;
 "@MMK_R_KO_n" = -13;
@@ -99882,6 +101135,9 @@ Alphavaria = 4;
 "@MMK_R_KO_guillemetright" = -42;
 "@MMK_R_KO_hyphen" = -72;
 "@MMK_R_KO_i" = -9;
+"@MMK_R_KO_i_start" = -9;
+"@MMK_R_KO_iacute_start" = -9;
+"@MMK_R_KO_idotless_start" = -25;
 "@MMK_R_KO_j" = -12;
 "@MMK_R_KO_l" = -9;
 "@MMK_R_KO_n" = -26;
@@ -99973,10 +101229,17 @@ Alphavaria = 4;
 "@MMK_R_KO_hbar" = 9;
 "@MMK_R_KO_hyphen" = -69;
 "@MMK_R_KO_i" = 3;
+"@MMK_R_KO_i_start" = 3;
+"@MMK_R_KO_iacute_start" = 5;
 "@MMK_R_KO_icircumflex" = 29;
+"@MMK_R_KO_icircumflex_start" = 29;
 "@MMK_R_KO_idieresis" = 29;
+"@MMK_R_KO_idieresis_start" = 29;
+"@MMK_R_KO_idotless_start" = -21;
 "@MMK_R_KO_igrave" = 29;
+"@MMK_R_KO_igrave_start" = 29;
 "@MMK_R_KO_imacron" = 14;
+"@MMK_R_KO_imacron_start" = 14;
 "@MMK_R_KO_j" = -1;
 "@MMK_R_KO_l" = 5;
 "@MMK_R_KO_lslash" = 19;
@@ -100010,8 +101273,11 @@ Alphapsiliperispomeni = 5;
 Alphapsiliperispomeniprosgegrammeni = 5;
 Saltillo = 14;
 ibreve = 29;
+ibreve.start = 29;
 iogonek = 10;
+iogonek.start = 10;
 itilde = 29;
+itilde.start = 29;
 jcircumflex = 14;
 one = 14;
 saltillo = 14;
@@ -100068,10 +101334,17 @@ Alphavaria = 17;
 "@MMK_R_KO_hbar" = 9;
 "@MMK_R_KO_hyphen" = -55;
 "@MMK_R_KO_i" = 3;
+"@MMK_R_KO_i_start" = 3;
+"@MMK_R_KO_iacute_start" = 6;
 "@MMK_R_KO_icircumflex" = 29;
+"@MMK_R_KO_icircumflex_start" = 29;
 "@MMK_R_KO_idieresis" = 29;
+"@MMK_R_KO_idieresis_start" = 29;
+"@MMK_R_KO_idotless_start" = -21;
 "@MMK_R_KO_igrave" = 29;
+"@MMK_R_KO_igrave_start" = 29;
 "@MMK_R_KO_imacron" = 14;
+"@MMK_R_KO_imacron_start" = 14;
 "@MMK_R_KO_j" = -1;
 "@MMK_R_KO_l" = 6;
 "@MMK_R_KO_n" = -21;
@@ -100104,8 +101377,11 @@ Alphapsiliperispomeni = 5;
 Alphapsiliperispomeniprosgegrammeni = 5;
 Saltillo = 14;
 ibreve = 29;
+ibreve.start = 29;
 iogonek = 10;
+iogonek.start = 10;
 itilde = 29;
+itilde.start = 29;
 jcircumflex = 14;
 one = 14;
 saltillo = 14;
@@ -100143,6 +101419,9 @@ Alphavaria = 17;
 "@MMK_R_KO_guillemetright" = -38;
 "@MMK_R_KO_hyphen" = -58;
 "@MMK_R_KO_i" = -8;
+"@MMK_R_KO_i_start" = -8;
+"@MMK_R_KO_iacute_start" = -8;
+"@MMK_R_KO_idotless_start" = -26;
 "@MMK_R_KO_j" = -12;
 "@MMK_R_KO_l" = -8;
 "@MMK_R_KO_n" = -26;
@@ -100254,6 +101533,7 @@ Alphavaria = 17;
 "@MMK_R_KO_d" = -70;
 "@MMK_R_KO_f" = -7;
 "@MMK_R_KO_g" = -69;
+"@MMK_R_KO_iacute_start" = -4;
 "@MMK_R_KO_l" = -4;
 "@MMK_R_KO_n" = -45;
 "@MMK_R_KO_o" = -70;
@@ -100457,6 +101737,9 @@ Alphavaria = 17;
 "@MMK_R_KO_guillemetright" = -35;
 "@MMK_R_KO_hyphen" = -31;
 "@MMK_R_KO_i" = -3;
+"@MMK_R_KO_i_start" = -3;
+"@MMK_R_KO_iacute_start" = -1;
+"@MMK_R_KO_idotless_start" = -22;
 "@MMK_R_KO_j" = -6;
 "@MMK_R_KO_l" = -1;
 "@MMK_R_KO_n" = -21;
@@ -101001,6 +102284,9 @@ threequarters.closed = 27;
 "@MMK_R_KO_f" = -65;
 "@MMK_R_KO_g" = -28;
 "@MMK_R_KO_i" = -56;
+"@MMK_R_KO_i_start" = -56;
+"@MMK_R_KO_iacute_start" = -54;
+"@MMK_R_KO_idotless_start" = -23;
 "@MMK_R_KO_j" = 26;
 "@MMK_R_KO_l" = -54;
 "@MMK_R_KO_n" = -53;
@@ -102142,6 +103428,7 @@ exclam = -16;
 guillemetright = -31;
 guilsinglright = -31;
 i = -16;
+i.start = -16;
 j = -20;
 p = -14;
 parenleft = -10;
@@ -102172,6 +103459,7 @@ guillemetright = -41;
 guilsinglleft = -20;
 guilsinglright = -41;
 i = -21;
+i.start = -21;
 j = -24;
 p = -17;
 parenleft = -10;
@@ -102252,6 +103540,7 @@ braceleft = -38;
 braceright = 20;
 degree = -13;
 ellipsis = -30;
+icaron.start = -2;
 period = -27;
 v = -45;
 icaron = -2;
@@ -102349,7 +103638,9 @@ euro = -56;
 exclamdown = -11;
 germandbls = -23;
 idotless = -41;
+idotless.start = -41;
 imacron = 43;
+imacron.start = 43;
 "infinity" = -61;
 jcircumflex = 79;
 less = -65;
@@ -102493,9 +103784,18 @@ u = -1;
 dagger = {
 "@MMK_R_KO_colon" = 15;
 "@MMK_R_KO_comma" = 21;
+"@MMK_R_KO_i_start" = 13;
+"@MMK_R_KO_iacute_start" = 13;
+"@MMK_R_KO_icircumflex_start" = 13;
+"@MMK_R_KO_idotless_start" = 13;
+"@MMK_R_KO_igrave_start" = 13;
+"@MMK_R_KO_imacron_start" = 13;
 comma = -19;
 dagger = 31;
 daggerdbl = 30;
+ibreve.start = 13;
+iogonek.start = 13;
+itilde.start = 13;
 parenright = -4;
 parenright.case = -15;
 period = -24;
@@ -102506,12 +103806,21 @@ Alphaoxia = 3;
 daggerdbl = {
 "@MMK_R_KO_colon" = 15;
 "@MMK_R_KO_comma" = 21;
+"@MMK_R_KO_i_start" = 13;
+"@MMK_R_KO_iacute_start" = 13;
+"@MMK_R_KO_icircumflex_start" = 13;
+"@MMK_R_KO_idotless_start" = 13;
+"@MMK_R_KO_igrave_start" = 13;
+"@MMK_R_KO_imacron_start" = 13;
 A = -30;
 Aring = -30;
 C = 16;
 O = 16;
 comma = -21;
 daggerdbl = 35;
+ibreve.start = 13;
+iogonek.start = 13;
+itilde.start = 13;
 parenright.case = -14;
 period = -26;
 "@MMK_R_KO_GRK_Alphatonos" = 3;
@@ -102549,6 +103858,7 @@ guillemetright = -24;
 guilsinglright = -24;
 hyphen = -47;
 i = -13;
+i.start = -13;
 j = -18;
 p = -17;
 parenright = -15;
@@ -102589,6 +103899,7 @@ dieresistonos = {
 };
 divide = {
 i = -20;
+i.start = -20;
 };
 dollar = {
 "@MMK_R_KO_colon" = 15;
@@ -102724,7 +104035,9 @@ five.numr = -28;
 fiveeighths = -28;
 four.numr = -60;
 icircumflex = -20;
+icircumflex.start = -20;
 igrave = -20;
+igrave.start = -20;
 nine.numr = -34;
 numbersign = -20;
 seven.numr = -49;
@@ -102749,6 +104062,7 @@ comma = -53;
 dollar = -10;
 equal = -5;
 i = -10;
+i.start = -10;
 "infinity" = -9;
 j = -15;
 minus = -20;
@@ -103165,6 +104479,7 @@ bracketright = -65;
 bracketright.case = -65;
 greater = -23;
 i = -11;
+i.start = -11;
 j = -14;
 parenright = -35;
 parenright.case = -38;
@@ -103196,6 +104511,7 @@ braceright.case = -48;
 degree = -24;
 exclamdown = -13;
 icircumflex = -10;
+icircumflex.start = -10;
 jcircumflex = -10;
 less = -20;
 lslash = -41;
@@ -103310,6 +104626,22 @@ t_f = -14;
 t_t = -14;
 underscore = -56;
 };
+i.start = {
+Saltillo = -10;
+a = -1;
+bracketright = -7;
+g = -2;
+germandbls = -6;
+i = -4;
+j = -14;
+ordmasculine = -13;
+q = -2;
+saltillo = -25;
+t = -14;
+t_f = -14;
+t_t = -14;
+underscore = -56;
+};
 iacute = {
 bracketright = -1;
 g = 0;
@@ -103323,6 +104655,19 @@ ibreve = 33;
 "@MMK_R_KO_idieresis" = 47;
 igrave = 62;
 };
+iacute.start = {
+"@MMK_R_KO_idieresis" = 47;
+bracketright = -1;
+g = 0;
+ibreve = 33;
+icaron = 72;
+igrave = 62;
+ihookabove = 18;
+itilde = 37;
+jacute = 2;
+q = 0;
+rcaron = 6;
+};
 ibreve = {
 T = 21;
 icaron = 44;
@@ -103330,11 +104675,42 @@ ibreve = 6;
 igrave = 39;
 itilde = 15;
 };
+ibreve.start = {
+T = 21;
+ibreve = 6;
+icaron = 44;
+igrave = 39;
+itilde = 15;
+};
+icaron.start = {
+"@MMK_R_KO_hbar" = -34;
+"@MMK_R_KO_idieresis" = 46;
+"@MMK_R_KO_quotedbl" = -7;
+"@MMK_R_KO_quotesingle" = -7;
+backslash = -11;
+braceright = -1;
+ibreve = 43;
+icaron = 81;
+igrave = 71;
+ihookabove = 27;
+imacron = 25;
+itilde = 39;
+quotedbl = -16;
+quotesingle = -16;
+rcaron = 7;
+trademark = -22;
+};
 icircumflex = {
 g = 0;
 icircumflex = 14;
 q = 0;
 itilde = 17;
+};
+icircumflex.start = {
+g = 0;
+icircumflex = 14;
+itilde = 17;
+q = 0;
 };
 idieresis = {
 Idieresis = 60;
@@ -103358,7 +104734,45 @@ igrave = 44;
 itilde = 37;
 jcircumflex = 6;
 };
+idieresis.start = {
+"@MMK_R_KO_idieresis" = 55;
+Idieresis = 60;
+dagger = 21;
+exclam = 38;
+g = 0;
+i = 10;
+ibreve = 17;
+icaron = 48;
+icircumflex = 30;
+igrave = 44;
+itilde = 37;
+jcircumflex = 6;
+parenright = 48;
+q = 0;
+quotedbl = 58;
+quotedblleft = 34;
+quotedblright = 58;
+quoteleft = 34;
+quoteright = 58;
+quotesingle = 58;
+};
 idotaccent = {
+b = 3;
+g = 0;
+h = 3;
+hcircumflex = 3;
+idotaccent = 5;
+k = 3;
+kcommaaccent = 3;
+l = 3;
+lcommaaccent.loclMAH = 3;
+q = 0;
+saltillo = -25;
+t = 4;
+t_f = 4;
+t_t = 4;
+};
+idotaccent.start = {
 b = 3;
 g = 0;
 h = 3;
@@ -103379,7 +104793,17 @@ idotbelow = {
 jcircumflex = 4;
 nhookleft = 19;
 };
+idotbelow.start = {
+"@MMK_R_KO_j" = 8;
+jcircumflex = 4;
+nhookleft = 19;
+};
 idotless = {
+bracketright = -41;
+parenright = -22;
+underscore = -54;
+};
+idotless.start = {
 bracketright = -41;
 parenright = -22;
 underscore = -54;
@@ -103391,6 +104815,25 @@ parenright = -18;
 quotedbl = -9;
 quotedblright = -9;
 quotesingle = -9;
+};
+igrave.start = {
+bracketright = -25;
+g = 0;
+parenright = -18;
+quotedbl = -9;
+quotedblright = -9;
+quotesingle = -9;
+};
+ihookabove.start = {
+"@MMK_R_KO_idieresis" = 0;
+icaron = 12;
+igrave = 3;
+ihookabove = 1;
+imacron = 1;
+trademark = -42;
+};
+ij.start = {
+nhookleft = 9;
 };
 imacron = {
 "@MMK_R_KO_colon" = 15;
@@ -103464,6 +104907,78 @@ icaron = 28;
 "@MMK_R_KO_igrave" = 18;
 itilde = 9;
 };
+imacron.start = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+"@MMK_R_KO_idieresis" = 3;
+"@MMK_R_KO_igrave" = 18;
+C = 15;
+G = 15;
+I = 47;
+N = 47;
+P = 47;
+S = 23;
+T = 54;
+V = 55;
+b = 22;
+bracketright = 44;
+comma = 13;
+d = 4;
+dagger = 25;
+emdash = -20;
+emdash.case = -20;
+endash = -20;
+endash.case = -20;
+exclam = 39;
+f = 11;
+f_b = 11;
+f_f = 11;
+f_f_b = 11;
+f_f_h = 11;
+f_f_i = 11;
+f_f_j = 11;
+f_f_k = 11;
+f_f_l = 11;
+f_f_t = 11;
+f_h = 11;
+f_j = 11;
+f_k = 11;
+f_t = 11;
+fi = 11;
+fl = 11;
+h = 22;
+i = 20;
+iacute = 16;
+ibreve = 42;
+icaron = 28;
+idotaccent = 20;
+imacron = 42;
+itilde = 9;
+j = 12;
+k = 22;
+kcommaaccent = 22;
+l = 22;
+lacute = 22;
+lcaron = 22;
+lcommaaccent = 22;
+lcommaaccent.loclMAH = 22;
+parenleft = 20;
+parenright = 56;
+period = 13;
+quotedbl = 45;
+quotedblleft = 44;
+quotedblright = 45;
+quoteleft = 44;
+quoteright = 45;
+quotesingle = 45;
+s = 8;
+scaron = 11;
+t = 9;
+t_f = 9;
+t_t = 9;
+thorn = 22;
+z = -1;
+};
 "infinity" = {
 "@MMK_R_KO_colon" = 15;
 "@MMK_R_KO_comma" = 21;
@@ -103530,6 +105045,20 @@ jdotless = 13;
 jcircumflex = 19;
 nhookleft = 34;
 };
+iogonek.start = {
+"@MMK_R_KO_j" = 13;
+b = 3;
+bracketright = 2;
+h = 3;
+iogonek = 8;
+j = 29;
+jcircumflex = 19;
+jdotless = 13;
+k = 3;
+l = 3;
+nhookleft = 34;
+p = 3;
+};
 itilde = {
 "@MMK_R_KO_colon" = 15;
 "@MMK_R_KO_comma" = 21;
@@ -103588,6 +105117,65 @@ ibreve = 25;
 "@MMK_R_KO_igrave" = 125;
 "@MMK_R_KO_imacron" = 8;
 jcircumflex = 4;
+};
+itilde.start = {
+"@MMK_R_KO_colon" = 15;
+"@MMK_R_KO_comma" = 21;
+"@MMK_R_KO_idieresis" = 66;
+"@MMK_R_KO_igrave" = 125;
+"@MMK_R_KO_imacron" = 8;
+"@MMK_R_KO_quotedbl" = 25;
+"@MMK_R_KO_quotesingle" = 25;
+N = 56;
+a = 4;
+b = 26;
+bracketright = 46;
+comma = 13;
+dagger = 27;
+emdash = -20;
+emdash.case = -20;
+exclam = 51;
+f = 12;
+f_b = 12;
+f_f = 12;
+f_f_b = 12;
+f_f_h = 12;
+f_f_i = 12;
+f_f_j = 12;
+f_f_k = 12;
+f_f_l = 12;
+f_f_t = 12;
+f_h = 12;
+f_j = 12;
+f_k = 12;
+f_t = 12;
+fi = 12;
+fl = 12;
+h = 26;
+i = 22;
+iacute = 10;
+ibreve = 25;
+icaron = 63;
+icircumflex = 29;
+idieresis = 53;
+idotaccent = 28;
+igrave = 60;
+ihookabove = 6;
+itilde = 48;
+j = 16;
+jcircumflex = 4;
+k = 26;
+l = 26;
+parenright = 56;
+period = 13;
+quotedbl = 81;
+quotedblright = 81;
+quoteright = 81;
+quotesingle = 81;
+s = 8;
+t = 10;
+t_f = 10;
+t_t = 10;
 };
 j = {
 iogonek = 6;
@@ -103734,6 +105322,7 @@ guilsinglleft = -17;
 guilsinglright = -38;
 hryvnia = -13;
 i = -22;
+i.start = -22;
 "infinity" = -13;
 j = -26;
 nine.numr = -21;
@@ -103781,6 +105370,7 @@ fiveeighths = -16;
 four.numr = -16;
 hyphen = -16;
 i = -21;
+i.start = -21;
 nine.numr = -26;
 one.numr = -38;
 oneeighth = -38;
@@ -104063,15 +105653,23 @@ greaterequal = -15;
 hbar = -11;
 hryvnia = -26;
 iacute = -14;
+iacute.start = -14;
 icircumflex = 13;
+icircumflex.start = 13;
 idieresis = 47;
+idieresis.start = 47;
 idotless = -22;
+idotless.start = -22;
 igrave = 25;
+igrave.start = 25;
 imacron = 55;
+imacron.start = 55;
 "infinity" = -36;
 integral = -10;
 iogonek = 18;
+iogonek.start = 18;
 itilde = 31;
+itilde.start = 31;
 jcircumflex = 80;
 less = -35;
 lessequal = -32;
@@ -104233,8 +105831,11 @@ eight.numr = -15;
 fiveeighths = -11;
 hryvnia = -13;
 i = -20;
+i.start = -20;
 icircumflex = -18;
+icircumflex.start = -18;
 imacron = -18;
+imacron.start = -18;
 "infinity" = -13;
 j = -26;
 nine.numr = -21;
@@ -104259,6 +105860,7 @@ threequarters.closed = -11;
 };
 plusminus = {
 i = -10;
+i.start = -10;
 "infinity" = -10;
 j = -15;
 nine.numr = -17;
@@ -104335,9 +105937,13 @@ exclamdown = -27;
 g = -61;
 greater = -16;
 hbar = -13;
+icaron.start = -2;
 idieresis = 35;
+idieresis.start = 35;
 igrave = 26;
+igrave.start = 26;
 imacron = 45;
+imacron.start = 45;
 less = -61;
 lessequal = -72;
 lslash = -48;
@@ -104367,8 +105973,11 @@ ampersand = -15;
 dollar = -17;
 euro = -52;
 icircumflex = -9;
+icircumflex.start = -9;
 imacron = -9;
+imacron.start = -9;
 iogonek = 2;
+iogonek.start = 2;
 j = 6;
 jcircumflex = 11;
 lessequal = -15;
@@ -104399,7 +106008,10 @@ comma = -74;
 dollar = -14;
 exclamdown = -23;
 hbar = -6;
+icaron.start = 26;
+ihookabove.start = -20;
 imacron = 55;
+imacron.start = 55;
 "infinity" = -40;
 less = -53;
 lslash = -30;
@@ -104425,6 +106037,7 @@ a = -58;
 comma = -74;
 e = -68;
 g = -61;
+icaron.start = -2;
 numbersign = -43;
 o = -68;
 scaron = -42;
@@ -104438,7 +106051,10 @@ braceright.case = -18;
 dollar = -13;
 exclamdown = -22;
 hbar = -6;
+icaron.start = 26;
+ihookabove.start = -19;
 imacron = 55;
+imacron.start = 55;
 multiply = -25;
 numbersign = -39;
 sterling = -17;
@@ -104455,11 +106071,17 @@ Oslash = -34;
 Schwa = -21;
 euro = -37;
 hbar = -13;
+icaron.start = -3;
 icircumflex = 6;
+icircumflex.start = 6;
 idieresis = 35;
+idieresis.start = 35;
 igrave = 26;
+igrave.start = 26;
 imacron = 45;
+imacron.start = 45;
 itilde = 20;
+itilde.start = 20;
 lslash = -48;
 numbersign = -41;
 icaron = -3;
@@ -104473,6 +106095,7 @@ ampersand = -15;
 dollar = -17;
 euro = -52;
 iogonek = 2;
+iogonek.start = 2;
 j = 6;
 lessequal = -15;
 lslash = -48;
@@ -104500,11 +106123,18 @@ greater = -16;
 hbar = -13;
 hryvnia = -31;
 iacute = -15;
+iacute.start = -15;
+icaron.start = -3;
 icircumflex = 6;
+icircumflex.start = 6;
 idieresis = 35;
+idieresis.start = 35;
 igrave = 26;
+igrave.start = 26;
 imacron = 45;
+imacron.start = 45;
 itilde = 20;
+itilde.start = 20;
 less = -48;
 lessequal = -58;
 lslash = -48;
@@ -104750,14 +106380,22 @@ germandbls = -22;
 greater = -13;
 hryvnia = -23;
 iacute = -14;
+iacute.start = -14;
 ibreve = 26;
+ibreve.start = 26;
+icaron.start = -10;
 icircumflex = 16;
+icircumflex.start = 16;
 idieresis = 38;
+idieresis.start = 38;
 igrave = 25;
+igrave.start = 25;
 imacron = 44;
+imacron.start = 44;
 "infinity" = -34;
 integral = -56;
 itilde = 26;
+itilde.start = 26;
 jcircumflex = 16;
 less = -33;
 lslash = -38;
@@ -105283,6 +106921,14 @@ semicolon = -11;
 slash = -34;
 colon.case = -11;
 };
+"yi-cy.start" = {
+"@MMK_R_KO_hbar" = -3;
+"@MMK_R_KO_idieresis" = 87;
+asterisk = -8;
+backslash = 19;
+bracketright = 19;
+parenright = 19;
+};
 ytilde = {
 bracketright = -30;
 };
@@ -105365,7 +107011,9 @@ five.numr = -28;
 fiveeighths = -28;
 four.numr = -60;
 icircumflex = -20;
+icircumflex.start = -20;
 igrave = -20;
+igrave.start = -20;
 nine.numr = -34;
 numbersign = -20;
 seven.numr = -49;
@@ -105414,6 +107062,7 @@ degree = -24;
 exclamdown = -13;
 exclamdown.case = -13;
 icircumflex = -10;
+icircumflex.start = -10;
 jcircumflex = -10;
 less = -20;
 lslash = -41;
@@ -106207,10 +107856,17 @@ iogonek = 1;
 "@MMK_R_KO_hbar" = -19;
 "@MMK_R_KO_hyphen" = -58;
 "@MMK_R_KO_i" = -21;
+"@MMK_R_KO_i_start" = -21;
+"@MMK_R_KO_iacute_start" = -19;
 "@MMK_R_KO_icircumflex" = -12;
+"@MMK_R_KO_icircumflex_start" = -12;
 "@MMK_R_KO_idieresis" = 5;
+"@MMK_R_KO_idieresis_start" = 5;
+"@MMK_R_KO_idotless_start" = -40;
 "@MMK_R_KO_igrave" = 15;
+"@MMK_R_KO_igrave_start" = 15;
 "@MMK_R_KO_imacron" = 34;
+"@MMK_R_KO_imacron_start" = 34;
 "@MMK_R_KO_j" = -25;
 "@MMK_R_KO_l" = -19;
 "@MMK_R_KO_lslash" = -59;
@@ -106343,10 +107999,17 @@ iogonek = 1;
 "@MMK_R_KO_hbar" = -14;
 "@MMK_R_KO_hyphen" = -72;
 "@MMK_R_KO_i" = -23;
+"@MMK_R_KO_i_start" = -23;
+"@MMK_R_KO_iacute_start" = -21;
 "@MMK_R_KO_icircumflex" = -19;
+"@MMK_R_KO_icircumflex_start" = -19;
 "@MMK_R_KO_idieresis" = -13;
+"@MMK_R_KO_idieresis_start" = -13;
+"@MMK_R_KO_idotless_start" = -40;
 "@MMK_R_KO_igrave" = -12;
+"@MMK_R_KO_igrave_start" = -12;
 "@MMK_R_KO_imacron" = -12;
+"@MMK_R_KO_imacron_start" = -12;
 "@MMK_R_KO_j" = -26;
 "@MMK_R_KO_l" = -21;
 "@MMK_R_KO_lslash" = -12;
@@ -106570,5 +108233,5 @@ KernOnRegenerateGroups = 1;
 KernOnVersion = "1.37";
 };
 versionMajor = 1;
-versionMinor = 107;
+versionMinor = 108;
 }

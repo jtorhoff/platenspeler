@@ -1,0 +1,71 @@
+{
+color = 6;
+glyphname = idotless.start;
+kernLeft = KO_idotless_start;
+kernRight = KO_q;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+pos = (146,0);
+},
+{
+name = ogonek;
+pos = (206,0);
+},
+{
+name = top;
+pos = (146,560);
+}
+);
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+closed = 1;
+nodes = (
+(84,0,l),
+(207,0,l),
+(207,560,l),
+(10,560,l),
+(10,466,l),
+(84,466,l)
+);
+}
+);
+width = 276;
+},
+{
+anchors = (
+{
+name = bottom;
+pos = (123,0);
+},
+{
+name = ogonek;
+pos = (144,0);
+},
+{
+name = top;
+pos = (123,560);
+}
+);
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+closed = 1;
+nodes = (
+(100,0,l),
+(145,0,l),
+(145,560,l),
+(18,560,l),
+(18,524,l),
+(100,524,l)
+);
+}
+);
+width = 222;
+}
+);
+metricRight = "=i";
+}

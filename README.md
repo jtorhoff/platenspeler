@@ -1,6 +1,6 @@
 # Platenspeler
 
-Platenspeler is a grotesque sans serif with round dots, open spacing and five weights from Thin to Bold, each with an italic. The name is Dutch for "record player".
+Platenspeler is a grotesque sans serif with round dots, open spacing, a notched i at the start of words and five weights from Thin to Bold, each with an italic. The name is Dutch for "record player".
 
 It is a modified version of [Stack Sans](https://github.com/DylanYoungKoto/Stack-Sans), designed by Koto and Dylan Young.
 
@@ -9,6 +9,8 @@ It supports Latin (including Vietnamese), Cyrillic and Greek. The Cyrillic, Gree
 **[See the specimen](https://jtorhoff.github.io/platenspeler/)** for headlines, running text in many languages and every glyph. After rebuilding the fonts, update it with `venv/bin/python documentation/make_specimen.py`.
 
 The 4 is open at the top, but closed in small text. The variable fonts switch by themselves in browsers and in apps that support optical sizes. In the static fonts, turn on the stylistic set "Closed 4" (`ss01`) for small text.
+
+The i has a small notch at the start of a word and is plain everywhere else. The fonts switch by themselves in browsers and in apps that support contextual alternates (the `calt` feature). Turn the feature off to always get the plain i.
 
 The italics are derived from the upright letters. After changing the upright source, run `venv/bin/python sources/make_italic.py` before building the fonts.
 
@@ -23,6 +25,10 @@ The italics are derived from the upright letters. After changing the upright sou
 Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by [Koto](https://koto.studio/) and Dylan Young; neither is involved in or endorses this modified version.
 
 ## Changelog
+
+**Version 1.108**
+
+- The i has a small notch at the start of a word, including accented forms, ij, the Turkish ı and the Ukrainian і and ї
 
 **Version 1.107**
 

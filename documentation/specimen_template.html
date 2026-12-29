@@ -92,6 +92,8 @@ header p { position: relative; max-width: min(25em, 44vw); font-size: clamp(17px
 .overview { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 25vw, 380px); gap: 48px; align-items: start; }
 .overview section { padding: 20px 0 36px; }
 .count { font-weight: 400; color: #4c645b; margin-left: 4px; }
+/* On its own a letter is the start of a word; show its usual form. */
+.grid button, #big { font-feature-settings: "calt" 0; }
 .grid { --glyph-weight: 400; display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 2px; margin-top: 12px; }
 .grid button {
   height: 72px; padding: 0; border: 0; border-radius: 4px; overflow: hidden;

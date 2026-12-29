@@ -112,7 +112,8 @@ class Shaper:
         buf.guess_segment_properties()
         if language:
             buf.language = language
-        hb.shape(self.font, buf, {feature: True} if feature else {})
+        # On its own a letter is the start of a word; show its usual form.
+        hb.shape(self.font, buf, {"calt": False} | ({feature: True} if feature else {}))
         return [self.names[info.codepoint] for info in buf.glyph_infos]
 
 
@@ -130,7 +131,7 @@ def find_alternates(font, cmap):
     tries += [(text, None, "nl") for text in accented]
     for language in ("tr", "ca", "mh", "bg", "sr"):
         tries += [(char, None, language) for char in chars]
-    for feature in ("case", "tnum", "numr", "dnom", "ss01"):
+    for feature in ("case", "tnum", "numr", "dnom", "ss01", "calt"):
         tries += [(char, feature, None) for char in chars]
     for text, feature, language in tries:
         glyphs = shaper.glyphs(text, feature, language)
@@ -208,6 +209,8 @@ def glyph_cells(font, italic):
         info = []
         if char:
             info.append(f"U+{ord(char):04X} {unicodedata.name(char, '').capitalize()}")
+        elif text and feature == "calt":
+            info.append(f"{text} at the start of a word")
         elif text and feature:
             info.append(f"{text} with the {feature} feature")
         elif text and language:
