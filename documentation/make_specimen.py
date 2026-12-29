@@ -42,6 +42,7 @@ HEADLINES = [
     ("en", 300, "l", "First pressing, fifty copies, all gone by Friday afternoon"),
     ("en", 700, "l italic", "Quiet please, the needle is down"),
     ("en", 500, "l", "When the last song fades, the groove goes on"),
+    ("en", 700, "l", "Quartz keeps every turn on time"),
     ("nl", 500, "l", "Jij & ik op 45 toeren"),
     ("de", 700, "m", "Welche Seite spielen wir zuerst?"),
     ("ru", 500, "m", "Тише, пластинка крутится"),

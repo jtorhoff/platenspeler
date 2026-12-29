@@ -26,6 +26,10 @@ Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by 
 
 ## Changelog
 
+**Version 1.109**
+
+- Redrawn Q with a longer, flatter tail that starts inside the bowl, like a tonearm on a record
+
 **Version 1.108**
 
 - The i has a small notch at the start of a word, including accented forms, ij, the Turkish ı and the Ukrainian і and ї
