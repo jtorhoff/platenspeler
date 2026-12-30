@@ -306,7 +306,7 @@
       /* In units of the drawing, which shrinks with the page; the smaller the
          page, the larger the labels */
       .proportions text {
-        font-size: 80px;
+        font-size: calc(80px * var(--unit));
         fill: #4c645b;
       }
       .proportions .lines {
@@ -496,13 +496,13 @@
 
       @media (max-width: 980px) {
         .proportions text {
-          font-size: 110px;
+          font-size: calc(110px * var(--unit));
         }
         .whole text {
           transform: translateY(0.15em); /* clear of the line above */
         }
         .whole .word {
-          transform: translateX(-180px); /* make room for the names */
+          transform: translateX(calc(-180px * var(--unit))); /* make room for the names */
         }
         .figures .half text {
           font-size: 95px;
@@ -588,15 +588,25 @@
           transform: none;
         }
         .figures .whole text {
-          font-size: 145px;
-          transform: translateY(0.75em); /* names beside the lines, not above */
+          font-size: calc(145px * var(--unit));
+          transform: translateY(0.7em); /* names beside the lines, not above */
+        }
+        /* A little apart where the lines are close together */
+        .figures .whole .ascender {
+          transform: translateY(0.62em);
         }
         .figures .whole .cap {
-          transform: translateY(0.45em); /* clear of the x-height below */
+          transform: translateY(0.45em);
+        }
+        .figures .whole .x-height {
+          transform: translateY(0.8em);
+        }
+        .figures .whole .descender {
+          transform: translateY(0.85em);
         }
         .whole .heights {
           transform: scaleX(0.835);
-          transform-origin: 150px 0;
+          transform-origin: calc(150px * var(--unit)) 0;
         }
         .whole .number {
           display: none;
@@ -613,7 +623,7 @@
           transform: translateX(-24px);
         }
         .figures .whole text {
-          font-size: 185px;
+          font-size: calc(185px * var(--unit));
         }
         .whole .heights {
           transform: scaleX(0.802);

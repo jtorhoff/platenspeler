@@ -276,7 +276,8 @@ def height_figure(font, word, names, extra=(), half=False):
     """Draw a word between lines for the heights of the letters.
 
     One unit of the font is one unit of the SVG. Extra heights get a line
-    without a name, only as long as the word. Two halves fill one row.
+    without a name, only as long as the word. Two halves fill one row. Long
+    words get a wider drawing, which makes them smaller on the page.
     """
     known = {
         "Ascender": round(set_word(font, "l")[0][2][3]),
@@ -286,8 +287,13 @@ def height_figure(font, word, names, extra=(), half=False):
         "Descender": round(set_word(font, "p")[0][2][1]),
     }
     heights = [(known[name], name) for name in names]
-    width, height, margin = 2864 if half else 5800, 1640, 150
-    base = (height + heights[0][0] + heights[-1][0]) // 2 + 35
+    letters = set_word(font, word)
+    # How much wider the drawing is than usual. Labels and margins grow with it,
+    # so that they have the same size in all figures.
+    unit = 1 if half else max(1, letters[-1][3] / 4380)
+    width, margin = 2864 if half else round(5800 * unit), round(150 * unit)
+    height = 950 + round(690 * unit)
+    base = round((height + heights[0][0] + heights[-1][0]) / 2 + 35 * unit)
     # The minus hangs in the margin, so that the figures line up below each other.
     # The names line up on the left in all figures, and the longest of them ends
     # where the lines end.
@@ -304,7 +310,6 @@ def height_figure(font, word, names, extra=(), half=False):
             f'<text x="{width - margin}" y="{y}" dx="{-longest:.3f}em" dy="-.5em" '
             f'class="{name.split()[0].lower()}">{name}</text>'
         )
-    letters = set_word(font, word)
     shift = round((width - letters[0][2][0] - letters[-1][2][2]) / 2)
     if half:
         shift -= 126  # to the middle between the numbers and the names
@@ -324,7 +329,7 @@ def height_figure(font, word, names, extra=(), half=False):
     return (
         f'<svg class="{"half" if half else "whole"}" viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="{label}" '
-        f'style="--start:{margin - edges[0]}px">'
+        f'style="--start:{margin - edges[0]}px;--unit:{unit:.3g}">'
         f'<g class="word lines">{guides}</g>'
         f'<g class="lines heights">{lines}</g>'
         f'<g class="word">{drawn}</g>{texts}</svg>'
@@ -413,17 +418,11 @@ def build():
         "LANGUAGES": languages,
         "HEIGHTS": "\n".join(
             [
-                height_figure(
-                    font,
-                    "Playback",
-                    ("Ascender", "x-height", "Baseline", "Descender"),
-                    extra=(cap_height,),
-                ),
                 # The crossing in the W ends below the capitals.
                 height_figure(
                     font,
-                    "Weltfunk",
-                    ("Ascender", "x-height", "Baseline"),
+                    "Wavelength",
+                    ("Ascender", "x-height", "Baseline", "Descender"),
                     extra=(cap_height, 650),
                 ),
                 height_figure(font, "Quartz", ("Cap height", "x-height", "Baseline")),
