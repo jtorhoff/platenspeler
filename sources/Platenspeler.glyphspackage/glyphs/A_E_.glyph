@@ -5,6 +5,16 @@ kernLeft = KO_AE;
 kernRight = KO_E;
 layers = (
 {
+anchors = (
+{
+name = bottom;
+pos = (459,0);
+},
+{
+name = top;
+pos = (459,700);
+}
+);
 layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
 shapes = (
 {
@@ -65,6 +75,16 @@ nodes = (
 width = 941;
 },
 {
+anchors = (
+{
+name = bottom;
+pos = (447,0);
+},
+{
+name = top;
+pos = (447,700);
+}
+);
 layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
 shapes = (
 {

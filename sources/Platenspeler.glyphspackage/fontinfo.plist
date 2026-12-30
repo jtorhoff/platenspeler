@@ -80,6 +80,7 @@ code = "lookup ccmp_DFLT_1 {
 	sub j' @CombiningTopAccents by jdotless;
 	sub i-cy' @CombiningTopAccents by idotless;
 	sub je-cy' @CombiningTopAccents by jdotless;
+	sub istroke' @CombiningTopAccents by istroke.dotless;
 } ccmp_DFLT_1;
 lookup ccmp_DFLT_2 {
 	lookupflag UseMarkFilteringSet @CombiningTopAccents;
@@ -357,7 +358,7 @@ tag = liga;
 {
 code = "# The i has a notch at the start of a word only. Every glyph that is not
 # listed here as a space, punctuation or symbol counts as part of a word.
-@InWord = [$[not name matches \"^(ampersand|anoteleia|approxequal|asciicircum|asciitilde|asterisk|at|backslash|baht|bar|bitcoin|braceleft|braceright|bracketleft|bracketright|brokenbar|bullet|cent|colon|comma|copyright|currency|dagger|daggerdbl|degree|divide|dollar|dong|dottedCircle|downArrow|ellipsis|emdash|emspace|endash|enspace|equal|euro|exclam|exclamdown|figurespace|greater|greaterequal|guillemetleft|guillemetright|guilsinglleft|guilsinglright|hairspace|hryvnia|hyphen|hyphentwo|infinity|integral|leftArrow|leftRightArrow|less|lessequal|lineseparator|liraTurkish|logicalnot|lowernumeral-greek|lozenge|minus|minute|multiply|narrownbspace|nbspace|nonbreakinghyphen|northEastArrow|northWestArrow|notequal|numbersign|numeral-greek|numero|paragraph|paragraphseparator|parenleft|parenright|partialdiff|percent|period|perthousand|plus|plusminus|product|question|questiondown|questiongreek|quotedbl|quotedblbase|quotedblleft|quotedblright|quoteleft|quoteright|quotesinglbase|quotesingle|radical|registered|rightArrow|ruble|rupeeIndian|second|section|semicolon|sheqel|slash|southEastArrow|southWestArrow|space|sterling|summation|tenge|thinspace|trademark|tugrik|underscore|upArrow|upDownArrow|won|yen|zerowidthspace)(.case)?$\"]];
+@InWord = [$[not name matches \"^(ampersand|anoteleia|approxequal|asciicircum|asciitilde|asterisk|at|backslash|baht|bar|bitcoin|braceleft|braceright|bracketleft|bracketright|brokenbar|bullet|cent|colon|comma|copyright|currency|dagger|daggerdbl|degree|divide|dollar|dong|dottedCircle|downArrow|ellipsis|emdash|emspace|endash|enspace|equal|euro|exclam|exclamdown|figurespace|greater|greaterequal|guillemetleft|guillemetright|guilsinglleft|guilsinglright|hairspace|hryvnia|hyphen|hyphentwo|infinity|integral|leftArrow|leftRightArrow|less|lessequal|lineseparator|liraTurkish|logicalnot|lowernumeral-greek|lozenge|manat|minus|minute|multiply|narrownbspace|nbspace|nonbreakinghyphen|northEastArrow|northWestArrow|notequal|numbersign|numeral-greek|numero|paragraph|paragraphseparator|parenleft|parenright|partialdiff|percent|period|perthousand|plus|plusminus|product|question|questiondown|questiongreek|quotedbl|quotedblbase|quotedblleft|quotedblright|quoteleft|quoteright|quotesinglbase|quotesingle|radical|registered|rightArrow|ruble|rupeeIndian|second|section|semicolon|sheqel|slash|southEastArrow|southWestArrow|space|sterling|summation|tenge|thinspace|trademark|tugrik|underscore|upArrow|upDownArrow|won|yen|zerowidthspace)(.case)?$\"]];
 @CyrillicLetter = [$[name contains \"-cy\"]];
 @Apostrophe = [quoteright quotesingle apostrophemod];
 @PlainI = [i idotless iacute ibreve icircumflex idieresis idotaccent igrave imacron iogonek itilde ij icaron ijacute i-cy yi-cy ihookabove idotbelow];
@@ -31106,5 +31107,5 @@ KernOnRegenerateGroups = 1;
 KernOnVersion = "1.37";
 };
 versionMajor = 1;
-versionMinor = 110;
+versionMinor = 111;
 }

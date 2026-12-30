@@ -15,6 +15,10 @@ name = center;
 pos = (315,350);
 },
 {
+name = ogonek;
+pos = (577,0);
+},
+{
 name = top;
 pos = (315,700);
 }
@@ -63,6 +67,10 @@ pos = (304,0);
 {
 name = center;
 pos = (304,350);
+},
+{
+name = ogonek;
+pos = (550,0);
 },
 {
 name = top;

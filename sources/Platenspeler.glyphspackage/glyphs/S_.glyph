@@ -11,6 +11,10 @@ name = bottom;
 pos = (333,0);
 },
 {
+name = ogonek;
+pos = (334,0);
+},
+{
 name = top;
 pos = (333,700);
 }
@@ -62,6 +66,10 @@ anchors = (
 {
 name = bottom;
 pos = (339,0);
+},
+{
+name = ogonek;
+pos = (340,0);
 },
 {
 name = top;

@@ -1,0 +1,26 @@
+{
+color = 6;
+glyphname = "iota-latin";
+kernLeft = KO_p;
+layers = (
+{
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+ref = iota;
+}
+);
+width = 360;
+},
+{
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+ref = iota;
+}
+);
+width = 298;
+}
+);
+unicode = 617;
+}

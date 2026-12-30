@@ -1,0 +1,75 @@
+{
+color = 6;
+glyphname = Istroke;
+layers = (
+{
+anchors = (
+{
+name = bottom;
+pos = (194,0);
+},
+{
+name = top;
+pos = (194,700);
+}
+);
+layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
+shapes = (
+{
+closed = 1;
+nodes = (
+(131,0,l),
+(256,0,l),
+(256,700,l),
+(131,700,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(43,303,l),
+(344,303,l),
+(344,401,l),
+(43,401,l)
+);
+}
+);
+width = 387;
+},
+{
+anchors = (
+{
+name = bottom;
+pos = (161,0);
+},
+{
+name = top;
+pos = (161,700);
+}
+);
+layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
+shapes = (
+{
+closed = 1;
+nodes = (
+(137,0,l),
+(184,0,l),
+(184,700,l),
+(137,700,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(49,332,l),
+(272,332,l),
+(272,372,l),
+(49,372,l)
+);
+}
+);
+width = 321;
+}
+);
+unicode = 407;
+}

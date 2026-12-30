@@ -4,7 +4,7 @@ Platenspeler is a grotesque sans serif with round dots, open spacing, a notched 
 
 It is a modified version of [Stack Sans](https://github.com/DylanYoungKoto/Stack-Sans), designed by Koto and Dylan Young.
 
-It supports Latin (including Vietnamese), Cyrillic and Greek. The Cyrillic, Greek and additional Latin glyphs are drawn from Platenspeler shapes where possible, and otherwise adapted from [Google Sans](https://github.com/googlefonts/googlesans), which is also licensed under the SIL Open Font License.
+It supports Latin (including Vietnamese), Cyrillic and Greek. The Cyrillic, Greek and additional Latin glyphs are drawn from Platenspeler shapes where possible, and otherwise adapted from [Google Sans](https://github.com/googlefonts/googlesans), which is also licensed under the SIL Open Font License. The letters Ɩ ɩ Ɨ ɨ Ʋ ʋ Ɣ ɣ Ɖ ɖ and the manat sign ₼ are drawn for Platenspeler, with their construction modelled on [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) by the Noto Project Authors, under the same license.
 
 **[See the specimen](https://jtorhoff.github.io/platenspeler/)** for headlines, running text in many languages and every glyph. After rebuilding the fonts, update it with `venv/bin/python documentation/make_specimen.py`.
 
@@ -25,6 +25,12 @@ The italics are derived from the upright letters. After changing the upright sou
 Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by [Koto](https://koto.studio/) and Dylan Young; neither is involved in or endorses this modified version.
 
 ## Changelog
+
+**Version 1.111**
+
+- Letters for more than 40 languages, mostly in West and Central Africa, such as Mossi, Dinka and Fon: Ɩ ɩ Ɨ ɨ Ʋ ʋ Ɣ ɣ Ɖ ɖ
+- The Azerbaijani manat sign ₼
+- Accents now sit in the right place on Ə, Æ, æ, Œ, œ, the Cyrillic Ӕ ӕ and the Greek ζ χ, and so does the ogonek on S, s, Z and z
 
 **Version 1.110**
 
