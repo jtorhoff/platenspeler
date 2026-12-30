@@ -6,15 +6,10 @@
     <title>Platenspeler specimen</title>
     <style>
       @font-face {
-        font-family: "Platenspeler";
+        font-family: "Platenspeler VF";
         src: url("data:font/woff2;base64,{{FONT}}") format("woff2");
         font-weight: 100 700;
-      }
-      @font-face {
-        font-family: "Platenspeler";
-        src: url("data:font/woff2;base64,{{ITALIC_FONT}}") format("woff2");
-        font-weight: 100 700;
-        font-style: italic;
+        font-style: oblique 0deg 10deg;
       }
       :root {
         --green: #0f3b2e;
@@ -35,7 +30,7 @@
       }
       body {
         font:
-          400 16px/1.5 "Platenspeler",
+          400 16px/1.5 "Platenspeler VF",
           sans-serif;
         color: var(--black);
         background: var(--pale);
@@ -51,7 +46,7 @@
         text-wrap: balance;
       }
       .italic {
-        font-style: italic;
+        font-style: oblique 10deg; /* with "italic", browsers may slant twice */
       }
       h3 {
         font-size: 16px;
@@ -131,10 +126,10 @@
       .try {
         background: #fff;
       }
-      /* On one line, the slider is a third as wide as the text field; on two lines, both are equally wide. */
+      /* On one line, the slider is a third as wide as the text field; on narrow pages, the text field has a line of its own. */
       .controls {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) auto minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto auto;
         align-items: center;
         gap: 20px 24px;
         margin-bottom: clamp(28px, 4vw, 48px);
@@ -158,7 +153,7 @@
         color: #4c645b;
         opacity: 1;
       }
-      #try-size {
+      .controls select {
         height: 52px;
         padding: 0 42px 0 18px;
         font: inherit;
@@ -206,30 +201,6 @@
       #try-slider::-moz-range-thumb:active {
         box-shadow: 0 0 0 6px rgb(15 59 46 / 10%);
       }
-      .slant {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        height: 44px;
-        font-size: 17px;
-        cursor: pointer;
-      }
-      #try-italic {
-        appearance: none;
-        width: 24px;
-        height: 24px;
-        margin: 0;
-        border: 1.5px solid #7d948b;
-        border-radius: 6px;
-        cursor: pointer;
-      }
-      #try-italic:checked {
-        border-color: var(--green);
-        background: var(--green)
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12.5l4.5 4.5 8.5-10' fill='none' stroke='%23edf3f1' stroke-width='3'/%3E%3C/svg%3E")
-          center / 100%;
-      }
       .style {
         padding: 20px 0 26px;
         border-top: 1px solid #c3d1cb;
@@ -244,6 +215,7 @@
       }
       .style p {
         font-size: var(--try-size, {{TRY_SIZE}}px);
+        font-style: oblique var(--try-slant, 0deg);
         line-height: 1.2;
         overflow-wrap: anywhere;
       }
@@ -539,7 +511,10 @@
           transform: translateX(-24px);
         }
         .controls {
-          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-columns: minmax(0, 1fr) auto auto;
+        }
+        #try-text {
+          grid-column: 1 / -1;
         }
       }
       @media (max-width: 760px) {
@@ -692,7 +667,6 @@
             autocomplete="off"
             spellcheck="false"
           />
-          <label class="slant"><input type="checkbox" id="try-italic" />Italic</label>
           <input
             type="range"
             id="try-slider"
@@ -703,6 +677,9 @@
           />
           <select id="try-size" aria-label="Font size">
             {{TRY_SIZES}}
+          </select>
+          <select id="try-slant" aria-label="Slant" title="Slant">
+            {{TRY_SLANTS}}
           </select>
         </div>
         <div id="styles">{{STYLES}}</div>
@@ -761,7 +738,7 @@
         const text = document.getElementById("try-text");
         const list = document.getElementById("try-size");
         const slider = document.getElementById("try-slider");
-        const slant = document.getElementById("try-italic");
+        const slant = document.getElementById("try-slant");
         const styles = document.getElementById("styles");
         const previews = styles.querySelectorAll("p");
         const other = new Option(); // a size between those in the list
@@ -789,7 +766,7 @@
         }
 
         function showSlant() {
-          for (const preview of previews) preview.classList.toggle("italic", slant.checked);
+          styles.style.setProperty("--try-slant", `${slant.value}deg`);
         }
 
         text.addEventListener("input", showText);
@@ -851,7 +828,7 @@
         if (event.target.id === "italic") italic = event.target.checked;
         else weight = event.target.value;
         overview.style.setProperty("--weight", weight);
-        overview.style.setProperty("--style", italic ? "italic" : "normal");
+        overview.style.setProperty("--style", italic ? "oblique 10deg" : "normal");
         drawOutlines(overview);
         fitOutlines(overview);
       });

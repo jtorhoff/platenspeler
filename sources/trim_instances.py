@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 FONTS = Path(__file__).resolve().parent.parent / "fonts"
 WEIGHTS = {100, 300, 400, 500, 700}
 
-for path in sorted(FONTS.glob("*/*[[]wght[]].*")):
+for path in sorted(FONTS.glob("*/*[[]*wght[]].*")):
     font = TTFont(path)
     fvar = font["fvar"]
     kept = [i for i in fvar.instances if i.coordinates["wght"] in WEIGHTS]

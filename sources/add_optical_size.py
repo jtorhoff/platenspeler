@@ -53,8 +53,8 @@ def add_axis(font):
 def add_to_stat(font):
     stat = font["STAT"].table
     axes, values = stat.DesignAxisRecord.Axis, stat.AxisValueArray.AxisValue
-    # The italic axis has to stay last.
-    place = next(i for i, axis in enumerate(axes) if axis.AxisTag == "ital")
+    # The italic or slant axis has to stay last.
+    place = next(i for i, axis in enumerate(axes) if axis.AxisTag in ("ital", "slnt"))
     record = otTables.AxisRecord()
     record.AxisTag = "opsz"
     record.AxisNameID = font["fvar"].axes[-1].axisNameID
@@ -89,7 +89,7 @@ def closed_forms(font):
 
 
 def main():
-    for path in sorted(FONTS.glob("*/*[[]wght[]].*")):
+    for path in sorted(FONTS.glob("*/*[[]*wght[]].*")):
         font = TTFont(path)
         if any(axis.axisTag == "opsz" for axis in font["fvar"].axes):
             print(path.name, "already has the axis")

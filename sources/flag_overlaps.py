@@ -37,8 +37,12 @@ def main():
             continue
         font = TTFont(path)
         glyf = font["glyf"]
-        # Shapes that only touch in one weight can overlap in another.
-        places = [{"wght": 100}, {"wght": 700}] if "fvar" in font else [None]
+        # Shapes that only touch in one weight or angle can overlap in another.
+        axes = {axis.axisTag: axis for axis in font["fvar"].axes} if "fvar" in font else {}
+        places = [{"wght": 100}, {"wght": 700}] if axes else [None]
+        if "slnt" in axes:
+            slanted = axes["slnt"].minValue
+            places += [place | {"slnt": slanted} for place in places]
         sets = [font.getGlyphSet(location=place) for place in places]
         names = [
             name

@@ -14,6 +14,20 @@ The i has a small notch at the start of a word and is plain everywhere else. The
 
 The italics are derived from the upright letters. After changing the upright source, run `venv/bin/python sources/make_italic.py` before building the fonts.
 
+**Platenspeler VF** is one font with variable weight and variable slant: any weight from 100 to 700 at any angle from 0 to 10 degrees. At 0 and 10 degrees it is the same as the upright and the italic. It has a name of its own, so it can be installed next to the other fonts. Not every app offers a slant setting or finds the italics of such a font with its italic button; for those, use the other fonts. On a website, ask for the angle instead of `italic`, because browsers may otherwise slant the letters twice:
+
+```css
+@font-face {
+  font-family: "Platenspeler VF";
+  src: url("PlatenspelerVF[slnt,wght].woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: oblique 0deg 10deg;
+}
+em {
+  font-style: oblique 10deg;
+}
+```
+
 ![Sample Image](documentation/platenspeler01.avif)
 ![Sample Image](documentation/platenspeler02.avif)
 ![Sample Image](documentation/platenspeler03.avif)
@@ -25,6 +39,10 @@ The italics are derived from the upright letters. After changing the upright sou
 Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by [Koto](https://koto.studio/) and Dylan Young; neither is involved in or endorses this modified version.
 
 ## Changelog
+
+**Version 1.114**
+
+- Platenspeler VF, an additional font with variable weight and variable slant from 0 to 10 degrees
 
 **Version 1.113**
 

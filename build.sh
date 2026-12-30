@@ -12,6 +12,7 @@ log() { echo -e "\n➡️  $1\n"; }
 # --- Build ---
 log "Building Platenspeler..."
 gftools builder sources/config.yaml
+python sources/make_vf.py
 python sources/trim_instances.py
 python sources/add_optical_size.py
 python sources/flag_overlaps.py

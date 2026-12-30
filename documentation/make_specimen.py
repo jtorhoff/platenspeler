@@ -4,7 +4,7 @@ Build the fonts first, then run from anywhere:
 
     venv/bin/python documentation/make_specimen.py [output file]
 
-The page is a single file with the variable fonts embedded, so it also works
+The page is a single file with Platenspeler VF embedded, so it also works
 when opened straight from disk. It is written next to this script unless an
 output file is given.
 """
@@ -24,10 +24,8 @@ from make_images import TEXT
 
 DOCS = Path(__file__).resolve().parent
 FONTS = DOCS.parent / "fonts"
-VARIABLE = FONTS / "variable" / "Platenspeler[wght].ttf"
-ITALIC = FONTS / "variable" / "Platenspeler-Italic[wght].ttf"
-WEBFONT = FONTS / "webfonts" / "Platenspeler[wght].woff2"
-ITALIC_WEBFONT = FONTS / "webfonts" / "Platenspeler-Italic[wght].woff2"
+VARIABLE = FONTS / "variable" / "PlatenspelerVF[slnt,wght].ttf"
+WEBFONT = FONTS / "webfonts" / "PlatenspelerVF[slnt,wght].woff2"
 
 WEIGHTS = [
     (100, "Thin", "Platenspeler", "nl"),
@@ -41,6 +39,7 @@ WEIGHTS = [
 # W, w and Q, the 7 and the 4, and an i with and without a notch.
 TRY = "Which Quartz hi-fi won in 1974?"
 TRY_SIZE = 48
+TRY_SLANTS = [0, 2.5, 5, 7.5, 10]
 TRY_SIZES = [12, 14, 16, 20, 24, 32, 40, 48, 64, 80, 96, 120, 160, 200]
 
 # (language, weight, size class, text); "italic" in the class sets it in italic
@@ -176,11 +175,11 @@ def group_of(name, char):
     return "Arrows and symbols"
 
 
-def outline(font, name):
+def outline(font, name, slant=0):
     """The glyph as SVG paths in the lightest and boldest weight."""
     paths = []
     for weight in (100, 700):
-        glyphs = font.getGlyphSet(location={"wght": weight})
+        glyphs = font.getGlyphSet(location={"wght": weight, "slnt": -slant})
         pen = SVGPathPen(glyphs, ntos=lambda value: str(round(value)))
         # Explicit commands keep the two paths point for point comparable.
         pen._lineTo = lambda point, pen=pen: pen._commands.append(
@@ -191,7 +190,7 @@ def outline(font, name):
     return paths
 
 
-def glyph_cells(font, italic):
+def glyph_cells(font):
     cmap = font.getBestCmap()
     alternates = find_alternates(font, cmap)
     chars = {}
@@ -231,7 +230,7 @@ def glyph_cells(font, italic):
         attributes = f'data-name="{escape(name)}" data-info="{escape(info[0])}"'
         if drawn:
             light, bold = outline(font, name)
-            italic_light, italic_bold = outline(italic, name)
+            italic_light, italic_bold = outline(font, name, slant=10)
             body = (
                 '<svg viewBox="0 -1000 1000 1300" aria-hidden="true">'
                 f'<path transform="scale(1 -1)" d="{light}" data-light="{light}" '
@@ -345,9 +344,7 @@ def check_coverage(font):
 def build():
     font = TTFont(VARIABLE)
     check_coverage(font)
-    italic = TTFont(ITALIC)
-    assert italic.getGlyphOrder() == font.getGlyphOrder()
-    groups, count = glyph_cells(font, italic)
+    groups, count = glyph_cells(font)
 
     weights = "\n".join(
         f'<li style="font-weight:{weight}"><span class="word" lang="{language}">{word}'
@@ -363,6 +360,9 @@ def build():
     try_sizes = "".join(
         f'<option value="{size}"{" selected" if size == TRY_SIZE else ""}>{size} px</option>'
         for size in TRY_SIZES
+    )
+    try_slants = "".join(
+        f'<option value="{slant}">{slant}°</option>' for slant in TRY_SLANTS
     )
     headlines = "\n".join(
         f'<p class="{size}" lang="{language}" style="font-weight:{weight}">'
@@ -400,13 +400,13 @@ def build():
     page = (DOCS / "specimen_template.html").read_text(encoding="utf-8")
     for key, value in {
         "FONT": base64.b64encode(WEBFONT.read_bytes()).decode(),
-        "ITALIC_FONT": base64.b64encode(ITALIC_WEBFONT.read_bytes()).decode(),
         "COUNT": f"{count:,}",
         "GROOVES": grooves,
         "WEIGHTS": weights,
         "TRY": escape(TRY),
         "TRY_SIZE": str(TRY_SIZE),
         "TRY_SIZES": try_sizes,
+        "TRY_SLANTS": try_slants,
         "STYLES": styles,
         "HEADLINES": headlines,
         "SIZES": sizes,
