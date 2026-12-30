@@ -16,6 +16,7 @@ from pathlib import Path
 
 import uharfbuzz as hb
 from fontTools import unicodedata  # newer than Python's own tables
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
@@ -250,6 +251,77 @@ def glyph_cells(font, italic):
     return groups, len(names)
 
 
+def set_word(font, word, weight=400):
+    """Return the word as [(SVG path, start, bounds, end)], one for each glyph."""
+    glyphs, names = font.getGlyphSet(location={"wght": weight}), font.getGlyphOrder()
+    shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(VARIABLE))))
+    shaper.set_variations({"wght": weight})
+    buf = hb.Buffer()
+    buf.add_str(word)
+    buf.guess_segment_properties()
+    hb.shape(shaper, buf)
+    letters, x = [], 0
+    for info, position in zip(buf.glyph_infos, buf.glyph_positions):
+        glyph = glyphs[names[info.codepoint]]
+        pen, bounds = SVGPathPen(glyphs), BoundsPen(glyphs)
+        glyph.draw(pen)
+        glyph.draw(bounds)
+        x_min, y_min, x_max, y_max = bounds.bounds
+        start, x = x, x + position.x_advance
+        bounds = (start + x_min, y_min, start + x_max, y_max)
+        letters.append((pen.getCommands(), start, bounds, x))
+    return letters
+
+
+def height_figure(font, word):
+    """Draw a word between lines for the heights of the letters.
+
+    One unit of the font is one unit of the SVG.
+    """
+    width, height, base, margin = 3400, 1500, 1050, 104
+    heights = [
+        (round(set_word(font, "l")[0][2][3]), "Ascender"),
+        (font["OS/2"].sxHeight, "x-height"),
+        (0, "Baseline"),
+        (round(set_word(font, "p")[0][2][1]), "Descender"),
+    ]
+    # The minus hangs in the margin, so that the figures line up below each other.
+    # The names line up on the left, and the longest ends where the lines end.
+    em = font["head"].unitsPerEm
+    minus = set_word(font, "\N{MINUS SIGN}2")[1][1] / em
+    longest = max(set_word(font, name)[-1][2][2] for _, name in heights) / em
+    lines = texts = ""
+    for value, name in heights:
+        y, number = base - value, str(value).replace("-", "\N{MINUS SIGN}")
+        hang = f' dx="{-minus:.3f}em"' if value < 0 else ""
+        lines += f'<path d="M{margin} {y}H{width - margin}"/>'
+        texts += f'<text x="{margin}" y="{y}"{hang} dy="-.5em">{number}</text>'
+        texts += (
+            f'<text x="{width - margin}" y="{y}" dx="{-longest:.3f}em" dy="-.5em">'
+            f"{name}</text>"
+        )
+    letters = set_word(font, word)
+    shift = round((width - letters[0][2][0] - letters[-1][2][2]) / 2)
+    drawn = "".join(
+        f'<path transform="translate({x + shift} {base}) scale(1 -1)" d="{path}"/>'
+        for path, x, *_ in letters
+    )
+    # Upright lines where the space of one letter ends and the next one starts
+    top, bottom = base - heights[0][0], base - heights[-1][0]
+    edges = "".join(
+        f'<path d="M{x + shift} {top}V{bottom}"/>'
+        for x in [letters[0][1]] + [end for *_, end in letters]
+    )
+    label = f"The word {word} between lines for " + ", ".join(
+        f"{name[0].lower()}{name[1:]} {value}" for value, name in heights
+    )
+    return (
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{label}">'
+        f'<g class="lines">{lines}</g><g class="word">'
+        f'<g class="lines">{edges}</g>{drawn}</g>{texts}</svg>'
+    )
+
+
 def check_coverage(font):
     texts = [TRY] + [text for *_, text in HEADLINES]
     texts += [name + text for _, name, text in LANGUAGES]
@@ -328,6 +400,7 @@ def build():
         "HEADLINES": headlines,
         "SIZES": sizes,
         "LANGUAGES": languages,
+        "HEIGHTS": height_figure(font, "vinyl"),
         "PICKER": picker,
         "GLYPHS": glyphs,
     }.items():
