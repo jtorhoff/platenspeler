@@ -14,11 +14,11 @@ The i has a small notch at the start of a word and is plain everywhere else. The
 
 The italics are derived from the upright letters. After changing the upright source, run `venv/bin/python sources/make_italic.py` before building the fonts.
 
-![Sample Image](documentation/platenspeler01.jpg)
-![Sample Image](documentation/platenspeler02.jpg)
-![Sample Image](documentation/platenspeler03.jpg)
-![Sample Image](documentation/platenspeler04.jpg)
-![Sample Image](documentation/platenspeler05.jpg)
+![Sample Image](documentation/platenspeler01.avif)
+![Sample Image](documentation/platenspeler02.avif)
+![Sample Image](documentation/platenspeler03.avif)
+![Sample Image](documentation/platenspeler04.avif)
+![Sample Image](documentation/platenspeler05.avif)
 
 ## Credits
 

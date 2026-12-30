@@ -238,9 +238,9 @@ def main():
         pixels = draw().makeImageSnapshot().toarray(
             colorType=skia.kRGBA_8888_ColorType
         )
-        path = output / f"platenspeler{number:02}.jpg"
+        path = output / f"platenspeler{number:02}.avif"
         Image.fromarray(pixels).convert("RGB").save(
-            path, quality=95, subsampling=0, icc_profile=srgb
+            path, quality=92, subsampling="4:4:4", icc_profile=srgb
         )
         print(path)
 
