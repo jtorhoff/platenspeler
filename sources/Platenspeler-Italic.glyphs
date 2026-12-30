@@ -384,11 +384,12 @@ tag = liga;
 {
 code = "# The i has a notch at the start of a word only. Every glyph that is not
 # listed here as a space, punctuation or symbol counts as part of a word.
+# The Ukrainian yi is always plain.
 @InWord = [$[not name matches \"^(ampersand|anoteleia|approxequal|asciicircum|asciitilde|asterisk|at|backslash|baht|bar|bitcoin|braceleft|braceright|bracketleft|bracketright|brokenbar|bullet|cent|colon|comma|copyright|currency|dagger|daggerdbl|degree|divide|dollar|dong|dottedCircle|downArrow|ellipsis|emdash|emspace|endash|enspace|equal|euro|exclam|exclamdown|figurespace|greater|greaterequal|guillemetleft|guillemetright|guilsinglleft|guilsinglright|hairspace|hryvnia|hyphen|hyphentwo|infinity|integral|leftArrow|leftRightArrow|less|lessequal|lineseparator|liraTurkish|logicalnot|lowernumeral-greek|lozenge|manat|minus|minute|multiply|narrownbspace|nbspace|nonbreakinghyphen|northEastArrow|northWestArrow|notequal|numbersign|numeral-greek|numero|paragraph|paragraphseparator|parenleft|parenright|partialdiff|percent|period|perthousand|plus|plusminus|product|question|questiondown|questiongreek|quotedbl|quotedblbase|quotedblleft|quotedblright|quoteleft|quoteright|quotesinglbase|quotesingle|radical|registered|rightArrow|ruble|rupeeIndian|second|section|semicolon|sheqel|slash|southEastArrow|southWestArrow|space|sterling|summation|tenge|thinspace|trademark|tugrik|underscore|upArrow|upDownArrow|won|yen|zerowidthspace)(.case)?$\"]];
 @CyrillicLetter = [$[name contains \"-cy\"]];
 @Apostrophe = [quoteright quotesingle apostrophemod];
-@PlainI = [i idotless iacute ibreve icircumflex idieresis idotaccent igrave imacron iogonek itilde ij icaron ijacute i-cy yi-cy ihookabove idotbelow];
-@StartI = [i.start idotless.start iacute.start ibreve.start icircumflex.start idieresis.start idotaccent.start igrave.start imacron.start iogonek.start itilde.start ij.start icaron.start ijacute.start i-cy.start yi-cy.start ihookabove.start idotbelow.start];
+@PlainI = [i idotless iacute ibreve icircumflex idieresis idotaccent igrave imacron iogonek itilde ij icaron ijacute i-cy ihookabove idotbelow];
+@StartI = [i.start idotless.start iacute.start ibreve.start icircumflex.start idieresis.start idotaccent.start igrave.start imacron.start iogonek.start itilde.start ij.start icaron.start ijacute.start i-cy.start ihookabove.start idotbelow.start];
 lookup NotchedI {
 	ignore sub @InWord @PlainI';
 	ignore sub @CyrillicLetter @Apostrophe @PlainI';
@@ -81662,32 +81663,6 @@ width = 239;
 },
 {
 color = 10;
-glyphname = "yi-cy.start";
-kernLeft = KO_idieresis_start;
-kernRight = KO_jacute;
-layers = (
-{
-layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
-shapes = (
-{
-ref = idieresis.start;
-}
-);
-width = 276;
-},
-{
-layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
-shapes = (
-{
-ref = idieresis.start;
-}
-);
-width = 222;
-}
-);
-},
-{
-color = 10;
 glyphname = ihookabove.start;
 kernLeft = KO_idotless_start;
 kernRight = KO_q;
@@ -95722,14 +95697,6 @@ semicolon = -10;
 slash = -26;
 colon.case = -9;
 };
-"yi-cy.start" = {
-"@MMK_R_KO_hbar" = -10;
-"@MMK_R_KO_idieresis" = 72;
-asterisk = 6;
-backslash = 18;
-bracketright = 11;
-parenright = 8;
-};
 ytilde = {
 bracketright = -38;
 };
@@ -96540,6 +96507,7 @@ uhorngrave = {
 icaron = -3;
 };
 "yi-cy" = {
+"yi-cy" = 121;
 "@MMK_R_KO_idieresis" = 72;
 "@MMK_R_KO_hbar" = -10;
 parenright = 8;
@@ -110751,14 +110719,6 @@ semicolon = -11;
 slash = -34;
 colon.case = -11;
 };
-"yi-cy.start" = {
-"@MMK_R_KO_hbar" = -3;
-"@MMK_R_KO_idieresis" = 87;
-asterisk = -8;
-backslash = 19;
-bracketright = 19;
-parenright = 19;
-};
 ytilde = {
 bracketright = -30;
 };
@@ -111414,6 +111374,7 @@ trademark = -42;
 "@MMK_R_KO_j" = -4;
 };
 "yi-cy" = {
+"yi-cy" = 111;
 "@MMK_R_KO_idieresis" = 87;
 "@MMK_R_KO_hbar" = -3;
 parenright = 19;
@@ -112063,5 +112024,5 @@ KernOnRegenerateGroups = 1;
 KernOnVersion = "1.37";
 };
 versionMajor = 1;
-versionMinor = 112;
+versionMinor = 113;
 }

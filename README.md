@@ -10,7 +10,7 @@ It supports Latin (including Vietnamese), Cyrillic and Greek. The Cyrillic, Gree
 
 The 4 is open at the top, but closed in small text. The variable fonts switch by themselves in browsers and in apps that support optical sizes. In the static fonts, turn on the stylistic set "Closed 4" (`ss01`) for small text.
 
-The i has a small notch at the start of a word and is plain everywhere else. The fonts switch by themselves in browsers and in apps that support contextual alternates (the `calt` feature). Turn the feature off to always get the plain i.
+The i has a small notch at the start of a word and is plain everywhere else. The Ukrainian ї is always plain. The fonts switch by themselves in browsers and in apps that support contextual alternates (the `calt` feature). Turn the feature off to always get the plain i.
 
 The italics are derived from the upright letters. After changing the upright source, run `venv/bin/python sources/make_italic.py` before building the fonts.
 
@@ -25,6 +25,11 @@ The italics are derived from the upright letters. After changing the upright sou
 Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by [Koto](https://koto.studio/) and Dylan Young; neither is involved in or endorses this modified version.
 
 ## Changelog
+
+**Version 1.113**
+
+- The Ukrainian ї is plain at the start of a word too, without the notch
+- Evenly spaced dots in її
 
 **Version 1.112**
 
