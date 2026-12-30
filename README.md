@@ -26,6 +26,13 @@ Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by 
 
 ## Changelog
 
+**Version 1.110**
+
+- Letters for Khanty (Ᲊ ᲊ), Enets (ˮ) and Skolt Sami (Ǥ ǥ Ȟ ȟ Ǩ ǩ Ʒ ʒ Ǯ ǯ), and also Ɵ ɵ and the long s (ſ)
+- Accents now sit in the right place on the Cyrillic ә, ӈ and Ӈ
+- Overlapping shapes are marked as such, so that apps do not leave gaps in them
+- Cleaner outlines, with straight stems in Ж, ж, ɗ and Ѫ
+
 **Version 1.109**
 
 - Redrawn Q with a longer, flatter tail that starts inside the bowl, like a tonearm on a record

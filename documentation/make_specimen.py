@@ -11,11 +11,11 @@ output file is given.
 
 import base64
 import sys
-import unicodedata
 from html import escape
 from pathlib import Path
 
 import uharfbuzz as hb
+from fontTools import unicodedata  # newer than Python's own tables
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 

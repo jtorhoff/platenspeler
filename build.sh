@@ -14,5 +14,6 @@ log "Building Platenspeler..."
 gftools builder sources/config.yaml
 python sources/trim_instances.py
 python sources/add_optical_size.py
+python sources/flag_overlaps.py
 
 log "✅ Build complete!"
