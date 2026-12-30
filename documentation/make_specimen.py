@@ -266,59 +266,69 @@ def set_word(font, word, weight=400):
         pen, bounds = SVGPathPen(glyphs), BoundsPen(glyphs)
         glyph.draw(pen)
         glyph.draw(bounds)
-        x_min, y_min, x_max, y_max = bounds.bounds
+        x_min, y_min, x_max, y_max = bounds.bounds or (0, 0, 0, 0)  # a space has none
         start, x = x, x + position.x_advance
         bounds = (start + x_min, y_min, start + x_max, y_max)
         letters.append((pen.getCommands(), start, bounds, x))
     return letters
 
 
-def height_figure(font, word):
+def height_figure(font, word, names, extra=(), half=False):
     """Draw a word between lines for the heights of the letters.
 
-    One unit of the font is one unit of the SVG.
+    One unit of the font is one unit of the SVG. Extra heights get a line
+    without a name, only as long as the word. Two halves fill one row.
     """
-    width, height, base, margin = 3400, 1500, 1050, 104
-    heights = [
-        (round(set_word(font, "l")[0][2][3]), "Ascender"),
-        (font["OS/2"].sxHeight, "x-height"),
-        (0, "Baseline"),
-        (round(set_word(font, "p")[0][2][1]), "Descender"),
-    ]
+    known = {
+        "Ascender": round(set_word(font, "l")[0][2][3]),
+        "Cap height": font["OS/2"].sCapHeight,
+        "x-height": font["OS/2"].sxHeight,
+        "Baseline": 0,
+        "Descender": round(set_word(font, "p")[0][2][1]),
+    }
+    heights = [(known[name], name) for name in names]
+    width, height, margin = 2864 if half else 5800, 1640, 150
+    base = (height + heights[0][0] + heights[-1][0]) // 2 + 35
     # The minus hangs in the margin, so that the figures line up below each other.
-    # The names line up on the left, and the longest ends where the lines end.
+    # The names line up on the left in all figures, and the longest of them ends
+    # where the lines end.
     em = font["head"].unitsPerEm
     minus = set_word(font, "\N{MINUS SIGN}2")[1][1] / em
-    longest = max(set_word(font, name)[-1][2][2] for _, name in heights) / em
+    longest = max(set_word(font, name)[-1][2][2] for name in known) / em
     lines = texts = ""
     for value, name in heights:
         y, number = base - value, str(value).replace("-", "\N{MINUS SIGN}")
         hang = f' dx="{-minus:.3f}em"' if value < 0 else ""
         lines += f'<path d="M{margin} {y}H{width - margin}"/>'
-        texts += f'<text x="{margin}" y="{y}"{hang} dy="-.5em">{number}</text>'
+        texts += f'<text x="{margin}" y="{y}"{hang} dy="-.5em" class="number">{number}</text>'
         texts += (
-            f'<text x="{width - margin}" y="{y}" dx="{-longest:.3f}em" dy="-.5em">'
-            f"{name}</text>"
+            f'<text x="{width - margin}" y="{y}" dx="{-longest:.3f}em" dy="-.5em" '
+            f'class="{name.split()[0].lower()}">{name}</text>'
         )
     letters = set_word(font, word)
     shift = round((width - letters[0][2][0] - letters[-1][2][2]) / 2)
+    if half:
+        shift -= 126  # to the middle between the numbers and the names
     drawn = "".join(
         f'<path transform="translate({x + shift} {base}) scale(1 -1)" d="{path}"/>'
         for path, x, *_ in letters
     )
     # Upright lines where the space of one letter ends and the next one starts
     top, bottom = base - heights[0][0], base - heights[-1][0]
-    edges = "".join(
-        f'<path d="M{x + shift} {top}V{bottom}"/>'
-        for x in [letters[0][1]] + [end for *_, end in letters]
-    )
-    label = f"The word {word} between lines for " + ", ".join(
+    edges = [x + shift for x in [letters[0][1]] + [end for *_, end in letters]]
+    guides = "".join(f'<path d="M{x} {top}V{bottom}"/>' for x in edges)
+    guides += "".join(f'<path d="M{edges[0]} {base - y}H{edges[-1]}"/>' for y in extra)
+    label = f"{word} between lines for " + ", ".join(
         f"{name[0].lower()}{name[1:]} {value}" for value, name in heights
     )
+    # On narrow pages the word moves to where the lines start.
     return (
-        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{label}">'
-        f'<g class="lines">{lines}</g><g class="word">'
-        f'<g class="lines">{edges}</g>{drawn}</g>{texts}</svg>'
+        f'<svg class="{"half" if half else "whole"}" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="{label}" '
+        f'style="--start:{margin - edges[0]}px">'
+        f'<g class="word lines">{guides}</g>'
+        f'<g class="lines heights">{lines}</g>'
+        f'<g class="word">{drawn}</g>{texts}</svg>'
     )
 
 
@@ -386,6 +396,7 @@ def build():
         f'<circle r="{784 - 22 * i}" stroke-width="{5.5 if i % 5 == 2 else 1.4}"/>'
         for i in range(23)
     )
+    cap_height = font["OS/2"].sCapHeight
     page = (DOCS / "specimen_template.html").read_text(encoding="utf-8")
     for key, value in {
         "FONT": base64.b64encode(WEBFONT.read_bytes()).decode(),
@@ -400,7 +411,26 @@ def build():
         "HEADLINES": headlines,
         "SIZES": sizes,
         "LANGUAGES": languages,
-        "HEIGHTS": height_figure(font, "vinyl"),
+        "HEIGHTS": "\n".join(
+            [
+                height_figure(
+                    font,
+                    "Playback",
+                    ("Ascender", "x-height", "Baseline", "Descender"),
+                    extra=(cap_height,),
+                ),
+                # The crossing in the W ends below the capitals.
+                height_figure(
+                    font,
+                    "Weltfunk",
+                    ("Ascender", "x-height", "Baseline"),
+                    extra=(cap_height, 650),
+                ),
+                height_figure(font, "Quartz", ("Cap height", "x-height", "Baseline")),
+                height_figure(font, "78s", ("Cap height", "x-height", "Baseline"), half=True),
+                height_figure(font, "45", ("Cap height", "Baseline"), half=True),
+            ]
+        ),
         "PICKER": picker,
         "GLYPHS": glyphs,
     }.items():
