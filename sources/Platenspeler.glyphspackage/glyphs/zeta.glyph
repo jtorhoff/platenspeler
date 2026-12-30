@@ -7,6 +7,10 @@ layers = (
 {
 anchors = (
 {
+name = bottom;
+pos = (280,-167);
+},
+{
 name = top;
 pos = (280,787);
 }
@@ -57,6 +61,10 @@ width = 558;
 },
 {
 anchors = (
+{
+name = bottom;
+pos = (272,-159);
+},
 {
 name = top;
 pos = (272,787);

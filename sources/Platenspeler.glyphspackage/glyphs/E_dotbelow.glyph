@@ -11,7 +11,7 @@ shapes = (
 ref = E;
 },
 {
-pos = (220,0);
+pos = (252,0);
 ref = dotbelowcomb;
 }
 );
@@ -24,7 +24,7 @@ shapes = (
 ref = E;
 },
 {
-pos = (219,0);
+pos = (252,0);
 ref = dotbelowcomb;
 }
 );

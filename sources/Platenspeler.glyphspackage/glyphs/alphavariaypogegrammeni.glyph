@@ -15,7 +15,7 @@ pos = (115,0);
 ref = varia;
 },
 {
-pos = (135,0);
+pos = (135,-14);
 ref = ypogegrammeni;
 }
 );
@@ -32,7 +32,7 @@ pos = (181,0);
 ref = varia;
 },
 {
-pos = (157,0);
+pos = (157,-14);
 ref = ypogegrammeni;
 }
 );

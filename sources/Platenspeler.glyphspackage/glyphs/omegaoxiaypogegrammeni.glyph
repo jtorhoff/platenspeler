@@ -15,7 +15,7 @@ pos = (327,0);
 ref = oxia;
 },
 {
-pos = (272,0);
+pos = (272,-14);
 ref = ypogegrammeni;
 }
 );
@@ -32,7 +32,7 @@ pos = (360,0);
 ref = oxia;
 },
 {
-pos = (297,0);
+pos = (297,-14);
 ref = ypogegrammeni;
 }
 );

@@ -7,7 +7,7 @@ layers = (
 layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
 shapes = (
 {
-pos = (383,0);
+pos = (387,0);
 ref = Omega;
 },
 {
@@ -15,11 +15,11 @@ pos = (-19,0);
 ref = psilivaria.case;
 },
 {
-pos = (601,0);
+pos = (605,0);
 ref = ypogegrammeni;
 }
 );
-width = 1143;
+width = 1147;
 },
 {
 layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";

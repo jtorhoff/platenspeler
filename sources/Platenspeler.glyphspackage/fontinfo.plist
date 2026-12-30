@@ -36,10 +36,15 @@ languagesystem latn MOL;
 languagesystem latn MAH;
 languagesystem latn CAT;
 languagesystem latn NLD;
+languagesystem latn NSM;
+languagesystem latn ISM;
+languagesystem latn SKS;
+languagesystem latn LSM;
 languagesystem cyrl dflt;
 languagesystem cyrl BGR;
 languagesystem cyrl SRB;
 languagesystem cyrl MKD;
+languagesystem cyrl BSH;
 languagesystem grek dflt;
 ";
 name = Languagesystems;
@@ -144,6 +149,18 @@ lookup locl_latn_4 {
 	sub Iacute J' by Jacute;
 } locl_latn_4;
 
+script latn;
+language NSM;
+lookup locl_latn_5 {
+	sub Eng by Eng.loclNSM;
+} locl_latn_5;
+language ISM;
+lookup locl_latn_5;
+language SKS;
+lookup locl_latn_5;
+language LSM;
+lookup locl_latn_5;
+
 script cyrl;
 language BGR;
 lookup locl_cyrl_0 {
@@ -179,6 +196,15 @@ lookup locl_cyrl_1 {
 } locl_cyrl_1;
 language MKD;
 lookup locl_cyrl_1;
+
+script cyrl;
+language BSH;
+lookup locl_cyrl_2 {
+	sub Zedescender-cy by Zedescender-cy.loclBSH;
+	sub zedescender-cy by zedescender-cy.loclBSH;
+	sub Esdescender-cy by Esdescender-cy.loclBSH;
+	sub esdescender-cy by esdescender-cy.loclBSH;
+} locl_cyrl_2;
 ";
 tag = locl;
 },
@@ -31107,5 +31133,5 @@ KernOnRegenerateGroups = 1;
 KernOnVersion = "1.37";
 };
 versionMajor = 1;
-versionMinor = 111;
+versionMinor = 112;
 }

@@ -8,16 +8,7 @@ layers = (
 layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
 shapes = (
 {
-ref = "es-cy";
-},
-{
-closed = 1;
-nodes = (
-(270,-141,l),
-(383,-141,l),
-(383,44,l),
-(270,44,l)
-);
+ref = ccedilla;
 }
 );
 width = 632;
@@ -26,16 +17,7 @@ width = 632;
 layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
 shapes = (
 {
-ref = "es-cy";
-},
-{
-closed = 1;
-nodes = (
-(307,-141,l),
-(358,-141,l),
-(358,8,l),
-(307,8,l)
-);
+ref = ccedilla;
 }
 );
 width = 642;

@@ -26,6 +26,17 @@ Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by 
 
 ## Changelog
 
+**Version 1.112**
+
+- Hooked tails on Ҙ ҙ Ҫ ҫ, as in Chuvash, and tails that curl to the right in text marked as Bashkir
+- A real hook on the Nivkh Ӻ ӻ
+- Ŋ takes the form of a capital N with a hook in text marked as Northern, Inari, Skolt or Lule Sami
+- The capital saltillo Ꞌ is taller than the small one
+- The comma accents on Ș, Ț, Ķ, Ļ, Ņ, Ŗ and Ģ have the shape of the comma, and the caron on ď, ľ, ť and Ľ is a slimmer, straighter relative of it
+- Every letter can now carry accents, including Ø, Đ, Ƙ, Ѣ, Љ and the Greek consonants
+- More room between letters and marks: the caron on ť and ď, commas below, breathings and accents before Greek capitals, the circumflex over breathings, and the iota below ᾳ and ῳ
+- The dot below E is centred
+
 **Version 1.111**
 
 - Letters for more than 40 languages, mostly in West and Central Africa, such as Mossi, Dinka and Fon: Ɩ ɩ Ɨ ɨ Ʋ ʋ Ɣ ɣ Ɖ ɖ

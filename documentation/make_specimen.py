@@ -136,7 +136,7 @@ def find_alternates(font, cmap):
     accented = ["J\u0301", "j\u0301", "ÍJ\u0301", "íj\u0301"]
     tries = [(text, None, None) for text in ligatures + accented]
     tries += [(text, None, "nl") for text in accented]
-    for language in ("tr", "ca", "mh", "bg", "sr"):
+    for language in ("tr", "ca", "mh", "bg", "sr", "ba", "se"):
         tries += [(char, None, language) for char in chars]
     for feature in ("case", "tnum", "numr", "dnom", "ss01", "calt"):
         tries += [(char, feature, None) for char in chars]

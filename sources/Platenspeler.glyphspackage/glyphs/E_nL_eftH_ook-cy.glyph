@@ -5,6 +5,16 @@ kernLeft = KO_CYR_LeftHook;
 kernRight = KO_H;
 layers = (
 {
+anchors = (
+{
+name = bottom;
+pos = (348,-160);
+},
+{
+name = top;
+pos = (347,700);
+}
+);
 layerId = "70D15AE9-D38C-43AF-B37D-5B18830B62EE";
 shapes = (
 {
@@ -50,6 +60,16 @@ nodes = (
 width = 722;
 },
 {
+anchors = (
+{
+name = bottom;
+pos = (341,-160);
+},
+{
+name = top;
+pos = (340,700);
+}
+);
 layerId = "B0101270-E9E4-4119-BDB6-6DA172BA76B6";
 shapes = (
 {

@@ -15,7 +15,7 @@ pos = (76,0);
 ref = perispomeni;
 },
 {
-pos = (135,0);
+pos = (135,-14);
 ref = ypogegrammeni;
 }
 );
@@ -32,7 +32,7 @@ pos = (99,0);
 ref = perispomeni;
 },
 {
-pos = (157,0);
+pos = (157,-14);
 ref = ypogegrammeni;
 }
 );

@@ -15,7 +15,7 @@ pos = (65,0);
 ref = psilivaria;
 },
 {
-pos = (135,0);
+pos = (135,-14);
 ref = ypogegrammeni;
 }
 );
@@ -32,7 +32,7 @@ pos = (95,0);
 ref = psilivaria;
 },
 {
-pos = (157,0);
+pos = (157,-14);
 ref = ypogegrammeni;
 }
 );

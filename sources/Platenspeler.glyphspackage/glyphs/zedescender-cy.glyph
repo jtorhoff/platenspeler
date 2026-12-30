@@ -11,13 +11,8 @@ shapes = (
 ref = "ze-cy";
 },
 {
-closed = 1;
-nodes = (
-(236,-141,l),
-(348,-141,l),
-(348,44,l),
-(236,44,l)
-);
+pos = (177,0);
+ref = cedillacomb;
 }
 );
 width = 556;
@@ -29,13 +24,8 @@ shapes = (
 ref = "ze-cy";
 },
 {
-closed = 1;
-nodes = (
-(264,-141,l),
-(315,-141,l),
-(315,8,l),
-(264,8,l)
-);
+pos = (205,0);
+ref = cedillacomb;
 }
 );
 width = 564;
