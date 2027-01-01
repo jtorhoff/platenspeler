@@ -15,30 +15,51 @@ import uharfbuzz as hb
 from PIL import Image, ImageCms
 
 DOCS = Path(__file__).resolve().parent
-FONTS = DOCS.parent / "fonts" / "ttf"
+FONT = DOCS.parent / "fonts" / "variable" / "Platenspeler[wght].ttf"
 
 WIDTH, HEIGHT, MARGIN = 1813, 1020, 70
 GREEN, PINK, PALE = "#0F3B2E", "#F7B5D0", "#EDF3F1"
 BLACK, HOT_PINK = "#101413", "#DF447E"
-WEIGHTS = ["Thin", "Light", "Regular", "Medium", "Bold"]
+WEIGHTS = {"Thin": 100, "Light": 300, "Regular": 400, "Medium": 500, "Bold": 700}
+SHOWN = 0.5  # the images are shown at about half their size
+
+
+def tag(axis):
+    return int.from_bytes(axis.encode(), "big")
 
 
 class Font:
+    """One weight of the variable font, set as a browser sets it.
+
+    The font goes by the size at which the text is shown: large words are
+    spaced more tightly, and small text has the closed 4.
+    """
+
     def __init__(self, weight):
-        path = str(FONTS / f"Platenspeler-{weight}.ttf")
-        self.shaper = hb.Font(hb.Face(hb.Blob.from_file_path(path)))
+        self.weight = WEIGHTS[weight]
+        self.shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(FONT))))
+        place = skia.FontArguments.VariationPosition.Coordinates(
+            [skia.FontArguments.VariationPosition.Coordinate(tag("wght"), self.weight)]
+        )
+        arguments = skia.FontArguments()
+        arguments.setVariationDesignPosition(
+            skia.FontArguments.VariationPosition(place)
+        )
         # Outlines are taken at 1000 units (the font's em) and scaled later.
-        self.outlines = skia.Font(skia.Typeface.MakeFromFile(path), 1000)
+        # They do not depend on the optical size.
+        typeface = skia.Typeface.MakeFromFile(str(FONT)).makeClone(arguments)
+        self.outlines = skia.Font(typeface, 1000)
         self.outlines.setHinting(skia.FontHinting.kNone)
         self.outlines.setLinearMetrics(True)
 
-    def shape(self, text, language=None):
+    def shape(self, text, size, language=None):
         """Return [(glyph id, x)] and the total width, in font units."""
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
         if language:
             buf.language = language
+        self.shaper.set_variations({"wght": self.weight, "opsz": size * SHOWN})
         hb.shape(self.shaper, buf)
         x, glyphs = 0, []
         for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
@@ -47,11 +68,11 @@ class Font:
         return glyphs, x
 
     def width(self, text, size, language=None):
-        return self.shape(text, language)[1] * size / 1000
+        return self.shape(text, size, language)[1] * size / 1000
 
     def path(self, text, x, y, size, language=None):
         result = skia.Path()
-        for glyph, glyph_x in self.shape(text, language)[0]:
+        for glyph, glyph_x in self.shape(text, size, language)[0]:
             outline = self.outlines.getPath(glyph)
             if outline is None:
                 continue
