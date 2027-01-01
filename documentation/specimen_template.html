@@ -126,10 +126,10 @@
       .try {
         background: #fff;
       }
-      /* On one line, the slider is a third as wide as the text field; on narrow pages, the text field has a line of its own. */
+      /* On one line, the slider is a third as wide as the text field; on narrow pages, the text field has a line of its own, and on the narrowest the switch has one too. */
       .controls {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto auto;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto auto auto;
         align-items: center;
         gap: 20px 24px;
         margin-bottom: clamp(28px, 4vw, 48px);
@@ -166,6 +166,43 @@
         background: var(--pale)
           url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0h12L6 7z' fill='%230f3b2e'/%3E%3C/svg%3E")
           no-repeat right 18px center;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 52px;
+        font-size: 17px;
+        color: var(--green);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .switch input {
+        flex: none;
+        width: 44px;
+        height: 24px;
+        margin: 0;
+        padding: 3px;
+        cursor: pointer;
+        appearance: none;
+        background: #7d948b;
+        border-radius: 99px;
+        transition: background 0.15s;
+      }
+      .switch input::before {
+        content: "";
+        display: block;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        transition: transform 0.15s;
+      }
+      .switch input:checked {
+        background: var(--green);
+      }
+      .switch input:checked::before {
+        transform: translateX(20px);
       }
       #try-slider {
         --fill: 20%;
@@ -216,6 +253,7 @@
       .style p {
         font-size: var(--try-size, {{TRY_SIZE}}px);
         font-style: oblique var(--try-slant, 0deg);
+        font-optical-sizing: var(--try-optical, auto);
         line-height: 1.2;
         overflow-wrap: anywhere;
       }
@@ -511,7 +549,7 @@
           transform: translateX(-24px);
         }
         .controls {
-          grid-template-columns: minmax(0, 1fr) auto auto;
+          grid-template-columns: minmax(0, 1fr) auto auto auto;
         }
         #try-text {
           grid-column: 1 / -1;
@@ -552,6 +590,13 @@
         }
         #try-text {
           padding: 0 22px;
+        }
+        .controls {
+          grid-template-columns: minmax(0, 1fr) auto auto;
+        }
+        .switch {
+          grid-column: 1 / -1;
+          justify-self: start;
         }
         .overview {
           grid-template-columns: minmax(0, 1fr);
@@ -691,6 +736,10 @@
           <select id="try-slant" aria-label="Slant" title="Slant">
             {{TRY_SLANTS}}
           </select>
+          <label class="switch">
+            <input type="checkbox" id="try-optical" role="switch" checked />
+            Optical size
+          </label>
         </div>
         <div id="styles">{{STYLES}}</div>
       </section>
@@ -753,6 +802,7 @@
         const list = document.getElementById("try-size");
         const slider = document.getElementById("try-slider");
         const slant = document.getElementById("try-slant");
+        const optical = document.getElementById("try-optical");
         const styles = document.getElementById("styles");
         const previews = styles.querySelectorAll("p");
         const other = new Option(); // a size between those in the list
@@ -783,13 +833,21 @@
           styles.style.setProperty("--try-slant", `${slant.value}deg`);
         }
 
+        function showOptical() {
+          // Switched off, the font is the same at every size as it is at 24 px:
+          // the spacing of running text and an open 4.
+          styles.style.setProperty("--try-optical", optical.checked ? "auto" : "none");
+        }
+
         text.addEventListener("input", showText);
         slant.addEventListener("change", showSlant);
+        optical.addEventListener("change", showOptical);
         list.addEventListener("change", () => showSize(list.value));
         slider.addEventListener("input", () => showSize(slider.value));
         // Browsers may restore what was typed before a reload.
         showText();
         showSlant();
+        showOptical();
         showSize(slider.value);
       }
 

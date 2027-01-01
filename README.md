@@ -10,6 +10,8 @@ It supports Latin (including Vietnamese), Cyrillic and Greek. The Cyrillic, Gree
 
 The 4 is open at the top, but closed in small text. The variable fonts switch by themselves in browsers and in apps that support optical sizes. In the static fonts, turn on the stylistic set "Closed 4" (`ss01`) for small text.
 
+The spacing is made for running text. In headlines the variable fonts move the letters closer together: gradually above 24 px, up to 25 units (0.025 em) at 72 px and larger. This too happens by itself in browsers and in apps that support optical sizes; on a website, `font-optical-sizing: none` turns it off, together with the closed 4. With the static fonts, track headlines by hand, for example with `letter-spacing: -0.025em`.
+
 The i has a small notch at the start of a word and is plain everywhere else. The Ukrainian ї is always plain. The fonts switch by themselves in browsers and in apps that support contextual alternates (the `calt` feature). Turn the feature off to always get the plain i.
 
 The italics are derived from the upright letters. After changing the upright source, run `venv/bin/python sources/make_italic.py` before building the fonts.
@@ -39,6 +41,10 @@ em {
 Platenspeler is maintained by Juri Torhoff. The original Stack Sans was made by [Koto](https://koto.studio/) and Dylan Young; neither is involved in or endorses this modified version.
 
 ## Changelog
+
+**Version 1.115**
+
+- The variable fonts tighten the spacing in headlines: above 24 px the letters move closer together, by up to 25 units at 72 px and larger
 
 **Version 1.114**
 
